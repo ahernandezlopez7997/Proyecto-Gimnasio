@@ -24,6 +24,7 @@ public class Plan {
     @Column(name = "tipo")
     private Integer tipo;
 
-
+    @Column(name = "precio_mensual")
+    private Double precio; //He tenido que ponerlo como double porque me daba error de tipo de dato
 
 }

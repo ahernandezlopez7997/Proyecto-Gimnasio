@@ -3,6 +3,8 @@ package es.safareyes.gimnasio.modelos;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "acceso")
 @Getter
@@ -17,8 +19,19 @@ public class Acceso {
     @Column(name = "id")
     private Integer id;
 
+    @Column(name = "fecha_hora_entrada")
+    private LocalDateTime fechaAcceso;
+
+    @Column(name = "fecha_hora_salida")
+    private LocalDateTime fechaSalida;
+
+    @Column(name = "aforo")
+    private Integer aforo;
+
+    @Column(name = "permiso")
+    private Boolean permiso;
 
     @ManyToOne
-    @JoinColumn(name = "socio_id")
+    @JoinColumn(name = "id_socio")
     private Socio socio;
 }

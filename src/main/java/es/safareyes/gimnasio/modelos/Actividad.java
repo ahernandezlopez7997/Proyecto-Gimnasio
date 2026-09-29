@@ -26,7 +26,7 @@ public class Actividad {
     private LocalDateTime fechaHora;
 
     @Column(name = "duracion")
-    private LocalDateTime Duracion;
+    private LocalDateTime duracion;
 
     @Column(name = "sala")
     private Integer sala;
@@ -35,7 +35,7 @@ public class Actividad {
     private Integer plazas;
 
     @ManyToOne
-    @JoinColumn(name = "monitor_id")
+    @JoinColumn(name = "id_monitor")
     private Monitor monitor;
 
 }

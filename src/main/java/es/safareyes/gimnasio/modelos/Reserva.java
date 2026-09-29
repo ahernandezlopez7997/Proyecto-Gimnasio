@@ -23,10 +23,10 @@ public class Reserva {
     private LocalDateTime fechaReserva;
 
     @ManyToOne
-    @JoinColumn(name = "actividad_id")
+    @JoinColumn(name = "id_actividad")
     private Actividad actividad;
 
     @ManyToOne
-    @JoinColumn(name = "socio_id")
+    @JoinColumn(name = "id_socio")
     private Socio socio;
 }

@@ -35,7 +35,7 @@ public class Socio {
     private Boolean estado;
 
     @OneToOne
-    @JoinColumn(name = "usuario_id")
+    @JoinColumn(name = "id_usuario")
     private Usuario usuario;
 
 }

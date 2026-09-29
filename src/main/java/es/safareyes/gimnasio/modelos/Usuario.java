@@ -34,7 +34,8 @@ public class Usuario {
     @Column(name = "password")
     private String password;
 
-    @Column(name = "rol")
-    private Enum rol;
+//Me daba error, estoy pendiente que Luis lo explique
+//    @Column(name = "rol")
+//    private Enum rol;
 
 }

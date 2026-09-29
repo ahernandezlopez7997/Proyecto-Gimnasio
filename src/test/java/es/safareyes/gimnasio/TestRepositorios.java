@@ -15,12 +15,12 @@ import java.util.List;
 public class TestRepositorios {
 
     @Autowired
-    private IPlanRepository planRepository;
+    private IPlanRepository repository;
 
     @Test
-    public void testPlan() {
+    void ConsultarPlan() {
 
-        List<Plan> listaPlanes = planRepository.findAll();
-    }
+        List<Plan> listaPlanes = repository.findAll();
+    } // Recuerda poner aqui el breakpoint al hacer debug para ver si pasan los datos
 
 }

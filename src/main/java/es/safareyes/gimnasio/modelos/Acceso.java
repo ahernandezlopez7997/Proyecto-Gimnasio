@@ -28,6 +28,7 @@ public class Acceso {
     @Column(name = "aforo")
     private Integer aforo;
 
+//    Acceso permitido o no y la razon si es no.
     @Column(name = "permiso")
     private Boolean permiso;
 

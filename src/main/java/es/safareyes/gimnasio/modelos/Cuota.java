@@ -29,6 +29,7 @@ public class Cuota {
     @Column(name = "fecha_pago")
     private LocalDateTime fechaPago;
 
+//    Estado de la cuota: Pagado o no pagado
     @Column(name = "estado")
     private Boolean estado;
 

@@ -31,6 +31,7 @@ public class Socio {
     @Column(name = "matricula")
     private String matricula;
 
+//    Estado del socio: Activo o Inactivo
     @Column(name = "estado")
     private Boolean estado;
 

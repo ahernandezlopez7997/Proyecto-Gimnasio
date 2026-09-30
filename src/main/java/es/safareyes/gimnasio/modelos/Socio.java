@@ -32,7 +32,7 @@ public class Socio {
     private String matricula;
 
 //    Estado del socio: Activo o Inactivo
-    @Column(name = "estado")
+    @Column(name = "estado", nullable = false)
     private Boolean estado;
 
     @OneToOne

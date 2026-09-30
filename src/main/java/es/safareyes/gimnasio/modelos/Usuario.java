@@ -36,6 +36,8 @@ public class Usuario {
 
 //Me daba error, estoy pendiente que Luis lo explique
 //    @Column(name = "rol")
-//    private Enum rol;
+//    @Enumerated(EnumType.STRING)
+//    private Rol rol;
+
 
 }

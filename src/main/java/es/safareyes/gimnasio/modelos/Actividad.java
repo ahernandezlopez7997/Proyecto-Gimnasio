@@ -34,7 +34,7 @@ public class Actividad {
     @Column(name = "plazas")
     private Integer plazas;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_monitor")
     private Monitor monitor;
 

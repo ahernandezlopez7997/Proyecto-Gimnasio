@@ -30,15 +30,15 @@ public class Cuota {
     private LocalDateTime fechaPago;
 
 //    Estado de la cuota: Pagado o no pagado
-    @Column(name = "estado")
+    @Column(name = "estado", nullable = false)
     private Boolean estado;
 
-    @ManyToOne
-    @JoinColumn(name = "id_plan")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_plan", nullable = false)
     private Plan plan;
 
-    @ManyToOne
-    @JoinColumn(name = "id_socio")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_socio", nullable = false)
     private Socio socio;
 
 

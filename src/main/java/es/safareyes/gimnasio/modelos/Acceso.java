@@ -29,7 +29,7 @@ public class Acceso {
     private Integer aforo;
 
 //    Acceso permitido o no y la razon si es no.
-    @Column(name = "permiso")
+    @Column(name = "permiso", nullable = false)
     private Boolean permiso;
 
     @ManyToOne

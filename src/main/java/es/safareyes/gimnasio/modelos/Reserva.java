@@ -22,11 +22,11 @@ public class Reserva {
     @Column(name = "fecha_reserva")
     private LocalDateTime fechaReserva;
 
-    @ManyToOne
-    @JoinColumn(name = "id_actividad")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_actividad", nullable = false)
     private Actividad actividad;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_socio")
     private Socio socio;
 }

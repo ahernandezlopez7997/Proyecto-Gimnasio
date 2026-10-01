@@ -2,6 +2,7 @@ package es.safareyes.gimnasio.repositorios;
 
 import es.safareyes.gimnasio.modelos.Socio;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -10,7 +11,12 @@ import java.util.List;
 public interface ISocioRepository extends JpaRepository<Socio, Integer> {
 
 //    Consulta para buscar socios por DNI
+//    Preguntarle a Luis si hace falta sacar un resultado único como Lista o usar Optional
     List<Socio>findByDni(String dni);
+
+//    Lista de socio
+    List<Socio>findByNombreContaining(String nombre);
+
 
 
 }

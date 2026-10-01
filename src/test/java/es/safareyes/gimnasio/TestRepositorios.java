@@ -1,7 +1,9 @@
 package es.safareyes.gimnasio;
 
 import es.safareyes.gimnasio.modelos.Plan;
+import es.safareyes.gimnasio.modelos.Socio;
 import es.safareyes.gimnasio.repositorios.IPlanRepository;
+import es.safareyes.gimnasio.repositorios.ISocioRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -14,27 +16,37 @@ import java.util.List;
 public class TestRepositorios {
 
     @Autowired
-    private IPlanRepository repository;
+    private IPlanRepository planRepository;
 
+    @Autowired
+    private ISocioRepository socioRepository;
+
+//    Test para las consultas. Puedo traer mas consultas de otros repositorios aumentando los atributos.
 //    ESTE ES EL TEST QUE HE USADO PARA LAS EXPLICACIONES DE LUIS
 //    Test para el metodo usado con Jpa
     @Test
     void ConsultarPlanesPorNombre() {
 
-        List<Plan> planesBasicos = repository.findAllByNombreContaining("Básico");
+        List<Plan> planesBasicos = planRepository.findAllByNombreContaining("Básico");
     }
 
 //    Test usado con el metodo elaborado de java
     @Test
     void ConsultarPrecioPlan(){
 
-        List<Plan> precioPlan = repository.BuscarPorPrecio(30.0);
+        List<Plan> precioPlan = planRepository.BuscarPorPrecio(30.0);
     }
 
 //    Test usado con el metodo nativo de SQL
     @Test
     void ConsultarNombreYPrecioPlan(){
 
-        List<Plan> nombreYPrecioPlan = repository.BuscarPorNombreYPrecio("Básico", 29.99);
+        List<Plan> nombreYPrecioPlan = planRepository.BuscarPorNombreYPrecio("Básico", 29.99);
+    }
+
+//    Test para buscar el dni
+    @Test
+    void EncontrarPorDni() {
+        List<Socio> socios = socioRepository.findByDni("23456789B");
     }
 }

@@ -14,8 +14,8 @@ public interface ISocioRepository extends JpaRepository<Socio, Integer> {
 //    Preguntarle a Luis si hace falta sacar un resultado único como Lista o usar Optional
     List<Socio>findByDni(String dni);
 
-//    Lista de socio
-    List<Socio>findByNombreContaining(String nombre);
+//    Lo escribo como UsuarioNombre porque es una relacion de la tabla ya que el nombre esta en usuario y no en socio
+    List<Socio>findByUsuarioNombreContaining(String usuarioNombre);
 
 
 

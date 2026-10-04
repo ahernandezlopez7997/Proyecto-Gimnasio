@@ -46,7 +46,12 @@ public class TestRepositorios {
 
 //    Test para buscar el dni
     @Test
-    void EncontrarPorDni() {
+    void EncontrarSocioPorDni() {
         List<Socio> socios = socioRepository.findByDni("23456789B");
+    }
+
+    @Test
+    void EncontrarSocioPorNombre() {
+        List<Socio> socios = socioRepository.findByUsuarioNombreContaining("David");
     }
 }

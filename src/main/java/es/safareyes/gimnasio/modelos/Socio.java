@@ -39,4 +39,8 @@ public class Socio {
     @JoinColumn(name = "id_usuario")
     private Usuario usuario;
 
+    @ManyToOne
+    @JoinColumn(name = "id_plan")
+    private Plan plan;
+
 }

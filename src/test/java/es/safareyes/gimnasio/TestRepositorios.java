@@ -1,5 +1,7 @@
 package es.safareyes.gimnasio;
 
+import es.safareyes.gimnasio.dtos.FiltradoSocioPlanDTO;
+import es.safareyes.gimnasio.dtos.ListadoSociosDTO;
 import es.safareyes.gimnasio.modelos.Plan;
 import es.safareyes.gimnasio.modelos.Socio;
 import es.safareyes.gimnasio.repositorios.IPlanRepository;
@@ -37,13 +39,6 @@ public class TestRepositorios {
         List<Plan> precioPlan = planRepository.BuscarPorPrecio(30.0);
     }
 
-//    Test usado con el metodo nativo de SQL
-    @Test
-    void ConsultarNombreYPrecioPlan(){
-
-        List<Plan> nombreYPrecioPlan = planRepository.BuscarPorNombreYPrecio("Básico", 29.99);
-    }
-
 //    Test para buscar el dni
     @Test
     void EncontrarSocioPorDni() {
@@ -54,4 +49,31 @@ public class TestRepositorios {
     void EncontrarSocioPorNombre() {
         List<Socio> socios = socioRepository.findByUsuarioNombreContaining("David");
     }
+
+
+
+
+//    CONSULTA ENDPOINT 2
+    @Test
+    void ListadoDeSocios() {
+        List<ListadoSociosDTO> listaSocios = socioRepository.listadoDeSocios();
+    }
+
+//    CONSULTA ENDPOINT 3
+    @Test
+    void FiltradoDeSocios() {
+        List<FiltradoSocioPlanDTO> socioPlan = socioRepository.filtradoSocioPlan();
+    }
+
+//    CONSULTA ENDPOINT 6
+    @Test
+    void ConsultarNombreYPrecioPlan(){
+
+        List<Plan> nombreYPrecioPlan = planRepository.BuscarPorNombreYPrecio("Básico", 29.99);
+    }
+
+
+
+
+
 }

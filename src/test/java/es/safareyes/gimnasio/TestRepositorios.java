@@ -2,8 +2,10 @@ package es.safareyes.gimnasio;
 
 import es.safareyes.gimnasio.dtos.FiltradoSocioPlanDTO;
 import es.safareyes.gimnasio.dtos.ListadoSociosDTO;
+import es.safareyes.gimnasio.modelos.Cuota;
 import es.safareyes.gimnasio.modelos.Plan;
 import es.safareyes.gimnasio.modelos.Socio;
+import es.safareyes.gimnasio.repositorios.ICuotaRepository;
 import es.safareyes.gimnasio.repositorios.IPlanRepository;
 import es.safareyes.gimnasio.repositorios.ISocioRepository;
 import org.junit.jupiter.api.Test;
@@ -22,6 +24,9 @@ public class TestRepositorios {
 
     @Autowired
     private ISocioRepository socioRepository;
+
+    @Autowired
+    private ICuotaRepository cuotaRepository;
 
 //    Test para las consultas. Puedo traer mas consultas de otros repositorios aumentando los atributos.
 //    ESTE ES EL TEST QUE HE USADO PARA LAS EXPLICACIONES DE LUIS
@@ -71,6 +76,21 @@ public class TestRepositorios {
 
         List<Plan> nombreYPrecioPlan = planRepository.BuscarPorNombreYPrecio("Básico", 29.99);
     }
+
+//    CONSULTA ENDPOINT 9
+    @Test
+    void HistorialCuotasSocio() {
+
+        List<Cuota> historialCuotas = cuotaRepository.historialCuotasSocio(1);
+    }
+
+//    CONSULTA ENDPOINT 10
+    @Test
+    void ComprobarMorosos() {
+
+        List<Cuota> sociosMorosos = cuotaRepository.sociosPorPagar(5, 2024);
+    }
+
 
 
 

@@ -12,7 +12,7 @@ import java.util.List;
 public interface IPlanRepository extends JpaRepository<Plan, Integer> {
 
 //    ESTE REPOSITORIO SE HA USADO PARA LAS EXPLICACIONES DE LUIS. ESTAN COMPROBADOS Y FUNCIONANDO
-//    Consulta mediante el uso de Jps
+//    Consulta mediante el uso de Jpa
     List<Plan> findAllByNombreContaining(String nombre);
 
 //    Consulta elaborada mediante objeto java

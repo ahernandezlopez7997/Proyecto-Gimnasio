@@ -47,11 +47,13 @@ public class TestRepositorios {
 //    Test para buscar el dni
     @Test
     void EncontrarSocioPorDni() {
+
         List<Socio> socios = socioRepository.findByDni("23456789B");
     }
 
     @Test
     void EncontrarSocioPorNombre() {
+
         List<Socio> socios = socioRepository.findByUsuarioNombreContaining("David");
     }
 
@@ -61,12 +63,14 @@ public class TestRepositorios {
 //    CONSULTA ENDPOINT 2
     @Test
     void ListadoDeSocios() {
+
         List<ListadoSociosDTO> listaSocios = socioRepository.listadoDeSocios();
     }
 
 //    CONSULTA ENDPOINT 3
     @Test
     void FiltradoDeSocios() {
+
         List<FiltradoSocioPlanDTO> socioPlan = socioRepository.filtradoSocioPlan();
     }
 

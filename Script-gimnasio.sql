@@ -44,7 +44,7 @@ CREATE TABLE "acceso"(
     "id" SERIAL NOT NULL,
     "fecha_hora_entrada" TIMESTAMP(0),
     "fecha_hora_salida" TIMESTAMP(0),
-    "aforo" INTEGER NOT NULL,
+    "aforo" INTEGER,
     "permiso" BOOLEAN NOT NULL,
     "id_socio" INTEGER NOT NULL
 );
@@ -183,7 +183,7 @@ INSERT INTO "cuota" ("precio", "estado", "fecha", "fecha_pago", "id_plan", "id_s
 (49.99, true, '2024-05-01 00:00:00', '2024-05-01 08:00:00', 3, 7),
 (99.99, false, '2024-05-01 00:00:00', null, 8, 8),
 (25.00, true, '2024-05-01 00:00:00', '2024-05-04 18:00:00', 6, 9),
-(79.99, true, '2024-05-01 00:00:00', '2024-05-02 13:10:00', 7, 10);
+(79.99, true, '2024-04-01 00:00:00', '2024-04-02 13:10:00', 7, 10);
 
 -- 5. Acceso (Depende de Socio)
 INSERT INTO "acceso" ("fecha_hora_entrada", "fecha_hora_salida", "aforo", "permiso", "id_socio") VALUES
@@ -196,7 +196,7 @@ INSERT INTO "acceso" ("fecha_hora_entrada", "fecha_hora_salida", "aforo", "permi
 ('2024-05-26 10:30:00', '2024-05-26 12:00:00', 25, true, 7),
 (null, null, 50, false, 8),
 ('2024-05-27 07:30:00', '2024-05-27 08:45:00', 8, true, 9),
-('2024-05-27 19:00:00', '2024-05-27 20:30:00', 55, true, 10);
+('2024-05-27 19:00:00', null, 55, true, 10);
 
 -- 6. Reserva (Depende de Socio y Actividad)
 INSERT INTO "reserva" ("id", "fecha_reserva", "id_socio", "id_actividad") VALUES

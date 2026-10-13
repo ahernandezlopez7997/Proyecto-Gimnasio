@@ -1,5 +1,6 @@
 package es.safareyes.gimnasio.repositorios;
 
+import es.safareyes.gimnasio.dtos.IngresosMensualesDTO;
 import es.safareyes.gimnasio.modelos.Cuota;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -22,5 +23,17 @@ public interface ICuotaRepository extends JpaRepository<Cuota, Integer> {
             "and extract(year from c.fecha) = 2024 ")
     List<Cuota> sociosPorPagar(@Param("mes")Integer mes,
                               @Param("anio")Integer anio);
+
+    @Query("""
+    SELECT MONTH(c.fechaPago) AS mes,
+           c.plan.nombre AS nombrePlan,
+           SUM(c.precio) AS ingresos
+    FROM Cuota c
+    WHERE YEAR(c.fechaPago) = :anio
+      AND c.estado = true
+    GROUP BY MONTH(c.fechaPago), c.plan.nombre
+    ORDER BY MONTH(c.fechaPago), c.plan.nombre
+    """)
+    List<IngresosMensualesDTO> ingresosCadaMesPorPlan(@Param("anio") Integer anio);
 
 }

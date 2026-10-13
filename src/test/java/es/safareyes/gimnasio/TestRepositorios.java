@@ -1,18 +1,17 @@
 package es.safareyes.gimnasio;
 
 import es.safareyes.gimnasio.dtos.FiltradoSocioPlanDTO;
+import es.safareyes.gimnasio.dtos.IngresosMensualesDTO;
 import es.safareyes.gimnasio.dtos.ListadoSociosDTO;
-import es.safareyes.gimnasio.modelos.Cuota;
-import es.safareyes.gimnasio.modelos.Plan;
-import es.safareyes.gimnasio.modelos.Socio;
-import es.safareyes.gimnasio.repositorios.ICuotaRepository;
-import es.safareyes.gimnasio.repositorios.IPlanRepository;
-import es.safareyes.gimnasio.repositorios.ISocioRepository;
+import es.safareyes.gimnasio.modelos.*;
+import es.safareyes.gimnasio.repositorios.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @DataJpaTest
@@ -27,6 +26,12 @@ public class TestRepositorios {
 
     @Autowired
     private ICuotaRepository cuotaRepository;
+
+    @Autowired
+    private IAccesoRepository accesoRepository;
+
+    @Autowired
+    private IActividadRepository actividadRepository;
 
 //    Test para las consultas. Puedo traer mas consultas de otros repositorios aumentando los atributos.
 //    ESTE ES EL TEST QUE HE USADO PARA LAS EXPLICACIONES DE LUIS
@@ -56,6 +61,7 @@ public class TestRepositorios {
 
         List<Socio> socios = socioRepository.findByUsuarioNombreContaining("David");
     }
+
 
 
 
@@ -95,7 +101,32 @@ public class TestRepositorios {
         List<Cuota> sociosMorosos = cuotaRepository.sociosPorPagar(5, 2024);
     }
 
+//    CONSULTA ENDPOINT 13
+    @Test
+    void ComprobarAccesosPermitidos() {
 
+        List<Acceso> accesosPermitidos = accesoRepository.findByFechaAccesoIsNotNullAndFechaSalidaIsNullAndPermisoTrue();
+    }
+
+    @Test
+    void ComprobarPlazasRestantes() {
+
+        Long plazasRestantes = accesoRepository.obtenerPlazasRestantes();
+    }
+
+//    CONSULTA ENDPOINT 14
+    @Test
+    void BuscarActividades() {
+
+        List<Actividad> ActividadesDisponibles = actividadRepository.actividadesConPlazasLibres(LocalDate.of(2024, 6, 4));
+    }
+
+//    CONSULTA ENDPOINT 16
+    @Test
+    void IngresosAnualesPorPlan() {
+
+        List<IngresosMensualesDTO> ingresosAnualesPorPlan = cuotaRepository.ingresosCadaMesPorPlan(2024);
+    }
 
 
 

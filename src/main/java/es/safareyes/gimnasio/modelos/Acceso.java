@@ -25,11 +25,9 @@ public class Acceso {
     @Column(name = "fecha_hora_salida")
     private LocalDateTime fechaSalida;
 
-//    El campo aforo no es necesario ya que siempre es 150 y se puede calcular con la consulta de plazas restantes,
-//    pero lo dejo comentado porque quiero consultarle a Luis. Por ahora he permitido el null en la base de datos
-//    para poder trabajar sin tener que rellenar el campo.
-//    @Column(name = "aforo")
-//    private Integer aforo;
+//    Preguntar a Luis como abarco el aforo para controlarlo y si es necesario el campo
+    @Column(name = "aforo")
+    private Integer aforo;
 
 //    Acceso permitido o no y la razon si es no.
     @Column(name = "permiso", nullable = false)

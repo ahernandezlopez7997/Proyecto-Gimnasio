@@ -1,7 +1,6 @@
 package es.safareyes.gimnasio.controladores;
 
 import es.safareyes.gimnasio.conversores.SocioMapper;
-import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
 import es.safareyes.gimnasio.dtos.SocioRequestDTO;
 import es.safareyes.gimnasio.dtos.SocioResponseDTO;
 import es.safareyes.gimnasio.servicios.SocioService;
@@ -29,6 +28,16 @@ public class SocioController {
     @ResponseStatus(HttpStatus.CREATED)
     public void altaSocio(@Valid @RequestBody SocioRequestDTO json) {
         service.altaSocio(json);
+    }
+
+    @GetMapping("/{id}")
+    public SocioResponseDTO consultarSocio(@PathVariable Integer id) {
+        return service.consultarSocio(id);
+    }
+
+    @PutMapping("/{id}")
+    public void modificarSocio(@Valid @RequestBody SocioRequestDTO json) {
+        service.modificarSocio(json);
     }
 
 //    Metodo sin acabar para listado de historial paginado de cuotas

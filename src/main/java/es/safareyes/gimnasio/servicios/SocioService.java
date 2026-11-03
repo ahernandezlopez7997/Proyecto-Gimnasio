@@ -29,6 +29,13 @@ public class SocioService {
         return mapper.toDTO(socioRepository.findAll());
     }
 
+//    Consultamos socio por el id
+    public SocioResponseDTO consultarSocio(Integer id) {
+        return mapper.toDTO(socioRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus
+                        .NOT_FOUND, "No existe el socio indicado")));
+    }
+
     public void altaSocio(SocioRequestDTO dto) {
 //        Copiamos datos del DTO a la entidad
         Socio socioNuevo = mapper.toEntity(dto);
@@ -47,6 +54,11 @@ public class SocioService {
 
 //        Se guarda y se convierte la entidad a DTO response.
         Socio guardarSocio = socioRepository.save(socioNuevo);
+    }
+
+//    Modificar contacto, plan o matricula de socio
+    public void modificarSocio(SocioRequestDTO dto) {
+        
     }
 
 }

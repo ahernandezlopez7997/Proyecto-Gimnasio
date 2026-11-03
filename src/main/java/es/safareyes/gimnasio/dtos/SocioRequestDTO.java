@@ -1,10 +1,12 @@
 package es.safareyes.gimnasio.dtos;
 
+import es.safareyes.gimnasio.validaciones.DniValido;
 import jakarta.validation.constraints.*;
 
 public record SocioRequestDTO(
-//        Tengo que hacerle el validador personalizado
 
+        @NotBlank(message = "DNI obligatorio")
+        @DniValido
         String dni,
 
         @NotNull(message = "Teléfono obligatorio")
@@ -14,7 +16,7 @@ public record SocioRequestDTO(
 
         @NotBlank(message = "Matrícula obligatoria")
         @Pattern(regexp = "\\d{4}[BCDFGHJKLMNPQRSTVWXYZ]{3}", message = "Formato de matrícula: 2546BCD")
-        String matricula,
+        String matricula, // Hay que ver como autgenerarla
         @NotNull
         Boolean estado,
 

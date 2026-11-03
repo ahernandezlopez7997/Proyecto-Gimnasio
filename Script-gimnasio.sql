@@ -24,6 +24,9 @@ ALTER TABLE
 ALTER TABLE
     "socio"
     ADD CONSTRAINT "socio_dni_unique" UNIQUE ("dni");
+ALTER TABLE
+    "socio"
+    ADD CONSTRAINT "socio_matricula_unique" UNIQUE ("matricula");
 CREATE TABLE "plan"
 (
     "id"             SERIAL       NOT NULL,
@@ -91,7 +94,7 @@ CREATE TABLE "usuario"
     "email"     VARCHAR(255)                       NOT NULL,
     "password"  VARCHAR(255)                       NOT NULL,
     "rol"       VARCHAR(255) CHECK
-        ("rol" IN ('ADMIN', 'RECEPCION', 'SOCIO')) NOT NULL
+        ("rol" IN ('ADMIN', 'RECEPCION', 'SOCIO'))
 );
 ALTER TABLE
     "usuario"

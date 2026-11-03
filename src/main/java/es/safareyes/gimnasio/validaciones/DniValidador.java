@@ -8,11 +8,24 @@ public class DniValidador implements ConstraintValidator<DniValido, String> {
 
     @Override
     public boolean isValid(String dni, jakarta.validation.ConstraintValidatorContext context) {
-//        Validar el formato del DNI: 8 dígitos seguidos de una letra
+//        Si el DNI es nulo o está vacío, se considera válido
         if (dni == null || dni.isBlank()) {
             return true;
         }
+//        Si el DNI no tiene el formato correcto, se considera inválido
+        if (!dni.matches("\\d{8}[A-Za-z]")) {
+            return false;
+        }
+//        Traemos el número del DNI y la letra estimada
+        int numeroDni = Integer.parseInt(dni.substring(0,8));
 
-        return dni.matches("\\d{8}[A-Za-z]");
+//        La letra estimada se calcula tomando el resto de la división del número del DNI entre 23
+        char letraEstimada = LETRAS_DNI.charAt(numeroDni % 23);
+
+//        Comprobamos si la letra estimada coincide con la letra recibida
+        char letraRecibida = Character.toUpperCase(dni.charAt(8));
+
+//        Si es correcto, se considera válido
+        return letraEstimada == letraRecibida;
     }
 }

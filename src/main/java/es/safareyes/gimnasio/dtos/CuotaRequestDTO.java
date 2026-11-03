@@ -1,4 +1,4 @@
 package es.safareyes.gimnasio.dtos;
 
-public class CuotaRequestDTO {
+public record CuotaRequestDTO() {
 }

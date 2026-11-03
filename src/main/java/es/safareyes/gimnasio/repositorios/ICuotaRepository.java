@@ -1,5 +1,6 @@
 package es.safareyes.gimnasio.repositorios;
 
+import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
 import es.safareyes.gimnasio.dtos.IngresosMensualesDTO;
 import es.safareyes.gimnasio.modelos.Cuota;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -35,5 +36,7 @@ public interface ICuotaRepository extends JpaRepository<Cuota, Integer> {
     ORDER BY MONTH(c.fechaPago), c.plan.nombre
     """)
     List<IngresosMensualesDTO> ingresosCadaMesPorPlan(@Param("anio") Integer anio);
+
+    List<Cuota> findAll();
 
 }

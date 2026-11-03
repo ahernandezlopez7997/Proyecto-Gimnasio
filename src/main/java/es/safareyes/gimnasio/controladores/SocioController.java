@@ -3,6 +3,7 @@ package es.safareyes.gimnasio.controladores;
 import es.safareyes.gimnasio.conversores.SocioMapper;
 import es.safareyes.gimnasio.dtos.SocioRequestDTO;
 import es.safareyes.gimnasio.dtos.SocioResponseDTO;
+import es.safareyes.gimnasio.dtos.SocioUpdateRequestDTO;
 import es.safareyes.gimnasio.servicios.SocioService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -36,8 +37,15 @@ public class SocioController {
     }
 
     @PutMapping("/{id}")
-    public void modificarSocio(@Valid @RequestBody SocioRequestDTO json) {
-        service.modificarSocio(json);
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void modificarSocio(@PathVariable Integer id, @Valid @RequestBody SocioUpdateRequestDTO json) {
+        service.modificarSocio(id, json);
+    }
+
+//    Cuidado al borrar un usuario.
+    @DeleteMapping("/{id}")
+    public void eliminarSocio(@PathVariable Integer id) {
+        service.eliminarSocio(id);
     }
 
 //    Metodo sin acabar para listado de historial paginado de cuotas

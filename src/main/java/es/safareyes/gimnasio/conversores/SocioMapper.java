@@ -2,9 +2,12 @@ package es.safareyes.gimnasio.conversores;
 
 import es.safareyes.gimnasio.dtos.SocioRequestDTO;
 import es.safareyes.gimnasio.dtos.SocioResponseDTO;
+import es.safareyes.gimnasio.dtos.SocioUpdateRequestDTO;
 import es.safareyes.gimnasio.modelos.Socio;
+import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 import java.util.List;
 
@@ -17,7 +20,7 @@ public interface SocioMapper {
     @Mapping(target = "fechaAlta", ignore = true)
     @Mapping(target = "usuario", ignore = true)
     @Mapping(target = "plan", ignore = true)
-//    En caso de autogenerar la matricula, añadirlo tambien.
+//    En caso de autogenerar la matricula, añadirlo tambien aqui.
     Socio toEntity(SocioRequestDTO dto);
 
 
@@ -41,4 +44,10 @@ public interface SocioMapper {
      */
     List<Socio> toEntity(List<SocioResponseDTO> dto);
     List<SocioResponseDTO> toDTO(List<Socio> entity);
+
+//    Copia los datos del DTO de actualización en la entidad Socio.
+    @BeanMapping(ignoreByDefault = true)
+    @Mapping(source = "telefono", target = "telefono")
+    @Mapping(source = "matricula", target = "matricula")
+    void actualizarDatos(SocioUpdateRequestDTO dto, @MappingTarget Socio socio);
 }

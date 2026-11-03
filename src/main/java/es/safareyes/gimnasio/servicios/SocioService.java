@@ -3,6 +3,7 @@ package es.safareyes.gimnasio.servicios;
 import es.safareyes.gimnasio.conversores.SocioMapper;
 import es.safareyes.gimnasio.dtos.SocioRequestDTO;
 import es.safareyes.gimnasio.dtos.SocioResponseDTO;
+import es.safareyes.gimnasio.dtos.SocioUpdateRequestDTO;
 import es.safareyes.gimnasio.modelos.Socio;
 import es.safareyes.gimnasio.repositorios.IPlanRepository;
 import es.safareyes.gimnasio.repositorios.ISocioRepository;
@@ -57,8 +58,26 @@ public class SocioService {
     }
 
 //    Modificar contacto, plan o matricula de socio
-    public void modificarSocio(SocioRequestDTO dto) {
-        
+    public void modificarSocio(Integer id, SocioUpdateRequestDTO dto) {
+        Socio socio = socioRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus
+                        .NOT_FOUND, "No existe el socio indicado"));
+
+        mapper.actualizarDatos(dto, socio);
+
+        socio.setPlan(planRepository.findById(dto.idPlan())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus
+                        .NOT_FOUND, "No existe el plan indicado")));
+
+        socioRepository.save(socio);
+
+        socio.getUsuario().setEmail(dto.email());
+        usuarioRepository.save(socio.getUsuario());
     }
+
+    public void eliminarSocio(Integer id) {
+        socioRepository.deleteById(id);
+    }
+
 
 }

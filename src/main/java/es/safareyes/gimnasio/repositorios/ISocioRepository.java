@@ -21,8 +21,12 @@ public interface ISocioRepository extends JpaRepository<Socio, Integer> {
 //    Lo escribo como UsuarioNombre porque es una relacion de la tabla ya que el nombre esta en usuario y no en socio
     List<Socio> findByUsuarioNombreContaining(String usuarioNombre);
 
-
-
+//    Consulta para buscar socios por DNI y Matricula
+    @Query(nativeQuery = true, value = "select * from socio s  where \n" +
+            "( :dni  is null or dni = :dni )\n" +
+            "and \n" +
+            "( :matricula is null or matricula  = :matricula )")
+    List<Socio> filtroSocios(String dni, String matricula);
 
 
 //    Listado paginado con filtros (RF - 02)

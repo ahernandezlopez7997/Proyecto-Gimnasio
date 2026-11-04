@@ -31,9 +31,10 @@ public class SocioController {
         service.altaSocio(json);
     }
 
-    @GetMapping("/{id}")
-    public SocioResponseDTO consultarSocio(@PathVariable Integer id) {
-        return service.consultarSocio(id);
+    @GetMapping("/filtro")
+    public List<SocioResponseDTO> consultarSocio(@RequestParam(required = false) String dni,
+                                                 @RequestParam(required = false) String matricula) {
+        return service.consultarSocio(dni, matricula);
     }
 
     @PutMapping("/{id}")

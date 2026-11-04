@@ -4,6 +4,7 @@ import es.safareyes.gimnasio.conversores.SocioMapper;
 import es.safareyes.gimnasio.dtos.SocioRequestDTO;
 import es.safareyes.gimnasio.dtos.SocioResponseDTO;
 import es.safareyes.gimnasio.dtos.SocioUpdateRequestDTO;
+import es.safareyes.gimnasio.excepciones.ElementoNoEncontrado;
 import es.safareyes.gimnasio.modelos.Socio;
 import es.safareyes.gimnasio.repositorios.IPlanRepository;
 import es.safareyes.gimnasio.repositorios.ISocioRepository;
@@ -31,10 +32,8 @@ public class SocioService {
     }
 
 //    Consultamos socio por el id
-    public SocioResponseDTO consultarSocio(Integer id) {
-        return mapper.toDTO(socioRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus
-                        .NOT_FOUND, "No existe el socio indicado")));
+    public List<SocioResponseDTO> consultarSocio(String dni, String matricula) {
+        return mapper.toDTO(socioRepository.filtroSocios(dni, matricula));
     }
 
     public void altaSocio(SocioRequestDTO dto) {
@@ -76,6 +75,7 @@ public class SocioService {
     }
 
     public void eliminarSocio(Integer id) {
+
         socioRepository.deleteById(id);
     }
 

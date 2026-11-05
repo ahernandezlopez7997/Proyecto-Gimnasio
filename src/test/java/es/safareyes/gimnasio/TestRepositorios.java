@@ -3,6 +3,7 @@ package es.safareyes.gimnasio;
 import es.safareyes.gimnasio.dtos.FiltradoSocioPlanDTO;
 import es.safareyes.gimnasio.dtos.IngresosMensualesDTO;
 import es.safareyes.gimnasio.dtos.ListadoSociosDTO;
+import es.safareyes.gimnasio.dtos.SocioResponseDTO;
 import es.safareyes.gimnasio.modelos.*;
 import es.safareyes.gimnasio.repositorios.*;
 import org.junit.jupiter.api.Test;
@@ -70,7 +71,7 @@ public class TestRepositorios {
     @Test
     void ListadoDeSocios() {
 
-        List<ListadoSociosDTO> listaSocios = socioRepository.listadoDeSocios();
+        List<Socio> listaSocios = socioRepository.filtroSocios("23456789B", "0002BBB");
     }
 
 //    CONSULTA ENDPOINT 3

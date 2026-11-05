@@ -1,5 +1,8 @@
 package es.safareyes.gimnasio.controladores;
 
+import es.safareyes.gimnasio.excepciones.ElementoNoEncontrado;
+import es.safareyes.gimnasio.excepciones.RNException;
+import es.safareyes.gimnasio.excepciones.RelacionNoEncontrada;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -13,7 +16,28 @@ import java.util.Map;
 
 @RestControllerAdvice
 @Slf4j
-public class ErrorController {
+public class GlobalErrorController {
+
+//    Metodo para manejar errores de reglas de negocio
+    @ExceptionHandler(RNException.class)
+    public ProblemDetail reglaNegocio(RNException e){
+        return construir(HttpStatus.NOT_FOUND, "Regla de negocio no cumplida",
+                e.getMessage());
+    }
+
+//    Metodo para manejar errores de ausencia de elementos
+    @ExceptionHandler(ElementoNoEncontrado.class)
+    public ProblemDetail ElementoNoEncontrado(ElementoNoEncontrado e) {
+        return construir(HttpStatus.NOT_FOUND, "Elemento no encontrado",
+                e.getMessage());
+    }
+
+//    Metodo para manejar errores de ausencia de relaciones
+    @ExceptionHandler(RelacionNoEncontrada.class)
+    public ProblemDetail RelacionNoEncontrada(RelacionNoEncontrada e) {
+        return construir(HttpStatus.NOT_FOUND, "Relacion no encontrada",
+                e.getMessage());
+    }
 
 //    Metodo para manejar errores de validacion de los dtos
     @ExceptionHandler(MethodArgumentNotValidException.class)

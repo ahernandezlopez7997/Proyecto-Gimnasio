@@ -40,12 +40,10 @@ public class SocioService {
 
 //        El DTO trae los IDs y la entidad asigna las relaciones
         socioNuevo.setUsuario(usuarioRepository.findById(dto.idUsuario())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus
-                        .NOT_FOUND, "No existe el plan indicado")));
+                .orElseThrow(() -> new ElementoNoEncontrado("No existe el plan indicado")));
 
         socioNuevo.setPlan(planRepository.findById(dto.idPlan())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus
-                        .NOT_FOUND, "No existe el plan indicado")));
+                .orElseThrow(() -> new ElementoNoEncontrado("No existe el plan indicado")));
 
 //        Se guarda y se convierte la entidad a DTO response.
         Socio guardarSocio = socioRepository.save(socioNuevo);
@@ -54,14 +52,12 @@ public class SocioService {
 //    Modificar contacto, plan o matricula de socio
     public void modificarSocio(Integer id, SocioUpdateRequestDTO dto) {
         Socio socio = socioRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus
-                        .NOT_FOUND, "No existe el socio indicado"));
+                .orElseThrow(() -> new ElementoNoEncontrado("No existe el socio indicado"));
 
         mapper.actualizarDatos(dto, socio);
 
         socio.setPlan(planRepository.findById(dto.idPlan())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus
-                        .NOT_FOUND, "No existe el plan indicado")));
+                .orElseThrow(() -> new ElementoNoEncontrado("No existe el plan indicado")));
 
         socioRepository.save(socio);
 

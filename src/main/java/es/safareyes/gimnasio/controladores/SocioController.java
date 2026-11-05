@@ -18,7 +18,6 @@ import java.util.List;
 public class SocioController {
 
     private SocioService service;
-    private SocioMapper mapper;
 
 //    Dar de alta a un socio
     @PostMapping

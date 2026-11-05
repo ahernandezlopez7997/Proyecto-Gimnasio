@@ -26,12 +26,7 @@ public class SocioService {
     private IPlanRepository planRepository;
     private SocioMapper mapper;
 
-//    Consultamos todos los socios de la base de datos y lo conviertimos a DTOs para devolverlos al controlador.
-    public List<SocioResponseDTO> consultarSocios() {
-        return mapper.toDTO(socioRepository.findAll());
-    }
-
-//    Consultamos socio por el id
+//    Consultamos socio por el dni o matricula
     public List<SocioResponseDTO> consultarSocio(String dni, String matricula) {
         return mapper.toDTO(socioRepository.filtroSocios(dni, matricula));
     }

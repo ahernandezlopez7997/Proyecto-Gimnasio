@@ -20,23 +20,21 @@ public class SocioController {
     private SocioService service;
     private SocioMapper mapper;
 
-    @GetMapping
-    public List<SocioResponseDTO> consultarSocios() {
-        return service.consultarSocios();
-    }
-
+//    Dar de alta a un socio
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public void altaSocio(@Valid @RequestBody SocioRequestDTO json) {
         service.altaSocio(json);
     }
 
+//    Listado con filtros
     @GetMapping("/filtro")
     public List<SocioResponseDTO> consultarSocio(@RequestParam(required = false) String dni,
                                                  @RequestParam(required = false) String matricula) {
         return service.consultarSocio(dni, matricula);
     }
 
+//    Modificar un socio
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void modificarSocio(@PathVariable Integer id, @Valid @RequestBody SocioUpdateRequestDTO json) {
@@ -48,6 +46,8 @@ public class SocioController {
     public void eliminarSocio(@PathVariable Integer id) {
         service.eliminarSocio(id);
     }
+
+
 
 //    Metodo sin acabar para listado de historial paginado de cuotas
 //    @GetMapping("/{id}/cuotas") // Poner entreparentesis los adicionales de la API, por ejemplo: /listaCuotas

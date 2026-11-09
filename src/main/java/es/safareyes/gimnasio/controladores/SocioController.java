@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/socios")
@@ -19,33 +20,44 @@ public class SocioController {
 
     private SocioService service;
 
-//    Dar de alta a un socio
+    //    Dar de alta a un socio (ENDPOINT 1)
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
     public void altaSocio(@Valid @RequestBody SocioRequestDTO json) {
         service.altaSocio(json);
     }
 
-//    Listado con filtros
+    //    Listado con filtros (ENDPOINT 2)
     @GetMapping("/filtro")
     public List<SocioResponseDTO> consultarSocio(@RequestParam(required = false) String dni,
                                                  @RequestParam(required = false) String matricula) {
         return service.consultarSocio(dni, matricula);
     }
 
-//    Modificar un socio
+    //    Ficha del socio con su plan (ENDPOINT 3)
+    @GetMapping("/{id}")
+    public SocioResponseDTO fichaSocio(@PathVariable Integer id) {
+        return service.fichaSocio(id);
+    }
+
+    //    Modificar un socio (ENDPOINT 4)
     @PutMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void modificarSocio(@PathVariable Integer id, @Valid @RequestBody SocioUpdateRequestDTO json) {
         service.modificarSocio(id, json);
     }
 
-//    Cuidado al borrar un usuario.
-    @DeleteMapping("/{id}")
-    public void eliminarSocio(@PathVariable Integer id) {
-        service.eliminarSocio(id);
-    }
+//    Borrado fisico
+//    @DeleteMapping("/{id}")
+//    public void eliminarSocioFisico(@PathVariable Integer id) {
+//        service.eliminarSocioFisico(id);
+//    }
 
+//    Borrado logico (ENDPOINT 5)
+    @PatchMapping("/{id}")
+    public Map<String, String> eliminarSocio(@PathVariable Integer id) {
+        service.eliminarSocio(id);
+//        Mandamos un json para que se sepa que el cambio de estado se ha realizado.
+        return Map.of("mensaje", "Cambio de estado del socio realizado.");
+    }
 
 
 //    Metodo sin acabar para listado de historial paginado de cuotas

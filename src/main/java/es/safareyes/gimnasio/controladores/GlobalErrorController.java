@@ -1,5 +1,6 @@
 package es.safareyes.gimnasio.controladores;
 
+import es.safareyes.gimnasio.excepciones.ElementoDuplicado;
 import es.safareyes.gimnasio.excepciones.ElementoNoEncontrado;
 import es.safareyes.gimnasio.excepciones.RNException;
 import es.safareyes.gimnasio.excepciones.RelacionNoEncontrada;
@@ -21,9 +22,18 @@ public class GlobalErrorController {
 //    Metodo para manejar errores de reglas de negocio
     @ExceptionHandler(RNException.class)
     public ProblemDetail reglaNegocio(RNException e){
-        return construir(HttpStatus.NOT_FOUND, "Regla de negocio no cumplida",
+//        Si no quieres que sea un error 404, puedes cambiar el status HttpStatus.valueOf(409) por ejemplo
+        return construir(HttpStatus.valueOf(422), "Regla de negocio no cumplida",
                 e.getMessage());
     }
+
+//    Metodo para manejar errores de duplicados
+    @ExceptionHandler(ElementoDuplicado.class)
+    public ProblemDetail elementoDuplicado(ElementoDuplicado e){
+        return construir(HttpStatus.valueOf(409), "Elemento duplicado",
+                e.getMessage());
+    }
+
 
 //    Metodo para manejar errores de ausencia de elementos
     @ExceptionHandler(ElementoNoEncontrado.class)

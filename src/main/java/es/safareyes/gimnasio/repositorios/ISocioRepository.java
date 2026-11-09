@@ -12,6 +12,10 @@ import java.util.List;
 @Repository
 public interface ISocioRepository extends JpaRepository<Socio, Integer> {
 
+//    Los Optional sirven para manejar casos en los que el resultado de una consulta puede ser nulo
+//    Cuando vas al servicio debes controlarlo con el .OrElseThrow
+
+
 //    Consulta para buscar socios por DNI
 //    Preguntarle a Luis si hace falta sacar un resultado único como Lista o usar Optional
     List<Socio> findByDni(String dni);
@@ -39,5 +43,8 @@ public interface ISocioRepository extends JpaRepository<Socio, Integer> {
             "JOIN plan p ON s.id_plan  = p.id\n" +
             "WHERE s.id = 3")
     List<FiltradoSocioPlanDTO> filtradoSocioPlan();
+
+//    Lista de socios activos
+    List<Socio> findAllByEstadoTrue();
 
 }

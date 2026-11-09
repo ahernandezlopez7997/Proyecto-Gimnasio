@@ -18,8 +18,8 @@ public class PlanService {
     private PlanMapper mapper;
 
 //    Nuevo metodo para hacer servicios con el mapper.
-    public List<PlanResponseDTO> consultarPlanes() {
-        return mapper.toDTO(repository.findAllByNombreContaining("%" + "plan" + "%"));
+    public List<PlanResponseDTO> consultarPlanes(String nombre, Double precio) {
+        return mapper.toDTO(repository.BuscarPorNombreYPrecio(nombre, precio));
     }
 
 

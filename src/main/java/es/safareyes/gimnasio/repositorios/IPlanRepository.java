@@ -24,7 +24,9 @@ public interface IPlanRepository extends JpaRepository<Plan, Integer> {
 
 
 //    Planes y precios
-    @Query(value = "SELECT * FROM plan WHERE nombre LIKE CONCAT('%', :nombre, '%') AND precio_mensual = :precio",
+    @Query(value = "SELECT * FROM plan " +
+            "WHERE (:nombre IS NULL OR nombre LIKE CONCAT('%', :nombre, '%')) " +
+            "AND (:precio IS NULL OR precio_mensual = :precio)",
             nativeQuery = true)
     List<Plan> BuscarPorNombreYPrecio(@Param("nombre") String nombre, @Param("precio") Double precio);
 

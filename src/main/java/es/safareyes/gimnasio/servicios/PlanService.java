@@ -17,7 +17,7 @@ public class PlanService {
     private IPlanRepository repository;
     private PlanMapper mapper;
 
-//    Nuevo metodo para hacer servicios con el mapper.
+//    Nuevo metodo para hacer servicios con el mapper. (ENDPOINT 6)
     public List<PlanResponseDTO> consultarPlanes(String nombre, Double precio) {
         return mapper.toDTO(repository.BuscarPorNombreYPrecio(nombre, precio));
     }

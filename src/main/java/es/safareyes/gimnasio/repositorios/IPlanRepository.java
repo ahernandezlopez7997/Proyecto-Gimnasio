@@ -23,7 +23,7 @@ public interface IPlanRepository extends JpaRepository<Plan, Integer> {
 
 
 
-//    Planes y precios
+//    Planes y precios (ENDPOINT 6)
     @Query(value = "SELECT * FROM plan " +
             "WHERE (:nombre IS NULL OR nombre LIKE CONCAT('%', :nombre, '%')) " +
             "AND (:precio IS NULL OR precio_mensual = :precio)",

@@ -18,6 +18,7 @@ public class PlanController {
 
     private PlanService service;
 
+//    Lista de planes (ENDPOINT 6)
     @GetMapping()
     public List<PlanResponseDTO> consultarPlanes(@RequestParam(required = false) String nombre,
                                                  @RequestParam(required = false) Double precio) {

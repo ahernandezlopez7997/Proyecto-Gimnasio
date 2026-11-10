@@ -42,8 +42,8 @@ public interface SocioMapper {
      * convierte una lista de entidades a una lista de DTOs.
      * Por eso el servicio puede pasarle findAll() directamente.
      */
-    List<Socio> toEntity(List<SocioResponseDTO> dto);
-    List<SocioResponseDTO> toDTO(List<Socio> entity);
+    List<Socio> toEntity(List<SocioResponseDTO> dtos);
+    List<SocioResponseDTO> toDTO(List<Socio> entities);
 
 //    Copia los datos del DTO de actualización en la entidad Socio.
     @BeanMapping(ignoreByDefault = true)

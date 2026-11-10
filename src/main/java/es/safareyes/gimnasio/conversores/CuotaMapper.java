@@ -21,6 +21,6 @@ public interface CuotaMapper {
     @Mapping(target = "socio", ignore = true)
     Cuota toEntity(CuotaResponseDTO dto);
 
-    List<Cuota> toEntity(List<CuotaResponseDTO> dto);
-    List<CuotaResponseDTO> toDTO(List<Cuota> entity);
+    List<Cuota> toEntity(List<CuotaResponseDTO> dtos);
+    List<CuotaResponseDTO> toDTO(List<Cuota> entities);
 }

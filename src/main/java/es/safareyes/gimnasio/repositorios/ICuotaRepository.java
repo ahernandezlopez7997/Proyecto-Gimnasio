@@ -17,11 +17,7 @@ import java.util.List;
 public interface ICuotaRepository extends JpaRepository<Cuota, Integer> {
 
 //    Historial de cuotas de un socio
-//    @Query("select c from Cuota c where c.socio.id = :idSocio order by c.fecha desc")
-//    Page<Cuota> historialCuotasSocio(@Param("idSocio") Integer idSocio, Pageable pageable);
-
-    @Query(
-            value = """
+    @Query(value = """
         select c
         from Cuota c
         join fetch c.plan
@@ -34,21 +30,28 @@ public interface ICuotaRepository extends JpaRepository<Cuota, Integer> {
         select count(c)
         from Cuota c
         where c.socio.id = :idSocio
-        """
-    )
+        """)
     Page<Cuota> historialCuotasSocio(
             @Param("idSocio") Integer idSocio,
             Pageable pageable
     );
 
-//    Socios morosos de un mes
-    @Query("select c from Cuota c join Socio s on s.id = c.socio.id " +
-            "join Usuario u on u.id = s.usuario.id where c.estado = false " +
-            "and extract(month from c.fecha) = 5 " +
-            "and extract(year from c.fecha) = 2024 ")
+//    Socios morosos de un mes (ENDPOINT 10)
+    @Query(value = """
+    select c
+    from Cuota c
+    join fetch c.plan
+    join fetch c.socio
+    left join fetch c.socio.usuario
+    where c.estado = false
+      and extract(month from c.fecha) = :mes
+      and extract(year from c.fecha) = :anio
+    order by c.fecha desc
+    """)
     List<Cuota> sociosPorPagar(@Param("mes")Integer mes,
                               @Param("anio")Integer anio);
 
+//    Informa de ingresos (ENDPOINT 16)
     @Query("""
     SELECT MONTH(c.fechaPago) AS mes,
            c.plan.nombre AS nombrePlan,

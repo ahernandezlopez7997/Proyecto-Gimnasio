@@ -1,13 +1,15 @@
 package es.safareyes.gimnasio.controladores;
 
-import es.safareyes.gimnasio.conversores.SocioMapper;
+import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
 import es.safareyes.gimnasio.dtos.SocioRequestDTO;
 import es.safareyes.gimnasio.dtos.SocioResponseDTO;
 import es.safareyes.gimnasio.dtos.SocioUpdateRequestDTO;
 import es.safareyes.gimnasio.servicios.SocioService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -61,9 +63,10 @@ public class SocioController {
 
 
 //    Metodo sin acabar para listado de historial paginado de cuotas
-//    @GetMapping("/{id}/cuotas") // Poner entreparentesis los adicionales de la API, por ejemplo: /listaCuotas
-//    public List<CuotaResponseDTO> consultarCuotas() {
-//        return service.consultarCuotas();
-//    }
+    @GetMapping("/{id}/cuotas") // Poner entreparentesis los adicionales de la API, por ejemplo: /listaCuotas
+    public Page<CuotaResponseDTO> consultarCuotas(
+            @PathVariable Integer id, @PageableDefault(size = 10) Pageable pageable) {
+        return service.consultarCuotas(id, pageable);
+    }
 
 }

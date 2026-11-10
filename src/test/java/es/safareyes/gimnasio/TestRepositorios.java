@@ -10,7 +10,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 
+import java.awt.print.Pageable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -34,7 +37,7 @@ public class TestRepositorios {
     @Autowired
     private IActividadRepository actividadRepository;
 
-//    Test para las consultas. Puedo traer mas consultas de otros repositorios aumentando los atributos.
+    //    Test para las consultas. Puedo traer mas consultas de otros repositorios aumentando los atributos.
 //    ESTE ES EL TEST QUE HE USADO PARA LAS EXPLICACIONES DE LUIS
 //    Test para el metodo usado con Jpa
     @Test
@@ -43,14 +46,14 @@ public class TestRepositorios {
         List<Plan> planesBasicos = planRepository.findAllByNombreContaining("Básico");
     }
 
-//    Test usado con el metodo elaborado de java
+    //    Test usado con el metodo elaborado de java
     @Test
-    void ConsultarPrecioPlan(){
+    void ConsultarPrecioPlan() {
 
         List<Plan> precioPlan = planRepository.BuscarPorPrecio(30.0);
     }
 
-//    Test para buscar el dni
+    //    Test para buscar el dni
     @Test
     void EncontrarSocioPorDni() {
 
@@ -64,45 +67,42 @@ public class TestRepositorios {
     }
 
 
-
-
-
-//    CONSULTA ENDPOINT 2
+    //    CONSULTA ENDPOINT 2
     @Test
     void ListadoDeSocios() {
 
         List<Socio> listaSocios = socioRepository.filtroSocios("23456789B", "0002BBB");
     }
 
-//    CONSULTA ENDPOINT 3
+    //    CONSULTA ENDPOINT 3
     @Test
     void FiltradoDeSocios() {
 
         List<FiltradoSocioPlanDTO> socioPlan = socioRepository.filtradoSocioPlan();
     }
 
-//    CONSULTA ENDPOINT 6
+    //    CONSULTA ENDPOINT 6
     @Test
-    void ConsultarNombreYPrecioPlan(){
+    void ConsultarNombreYPrecioPlan() {
 
         List<Plan> nombreYPrecioPlan = planRepository.BuscarPorNombreYPrecio("Básico", 29.99);
     }
 
-//    CONSULTA ENDPOINT 9
+    //    CONSULTA ENDPOINT 9
     @Test
-    void HistorialCuotasSocio() {
-
-        List<Cuota> historialCuotas = cuotaRepository.historialCuotasSocio(1);
+    void historialCuotasSocio() {
+        Page<Cuota> historialCuotas = cuotaRepository
+                .historialCuotasSocio(1, PageRequest.of(0, 10));
     }
 
-//    CONSULTA ENDPOINT 10
+    //    CONSULTA ENDPOINT 10
     @Test
     void ComprobarMorosos() {
 
         List<Cuota> sociosMorosos = cuotaRepository.sociosPorPagar(5, 2024);
     }
 
-//    CONSULTA ENDPOINT 13
+    //    CONSULTA ENDPOINT 13
     @Test
     void ComprobarAccesosPermitidos() {
 
@@ -115,21 +115,19 @@ public class TestRepositorios {
         Long plazasRestantes = accesoRepository.obtenerPlazasRestantes();
     }
 
-//    CONSULTA ENDPOINT 14
+    //    CONSULTA ENDPOINT 14
     @Test
     void BuscarActividades() {
 
         List<Actividad> ActividadesDisponibles = actividadRepository.actividadesConPlazasLibres(LocalDate.of(2024, 6, 4));
     }
 
-//    CONSULTA ENDPOINT 16
+    //    CONSULTA ENDPOINT 16
     @Test
     void IngresosAnualesPorPlan() {
 
         List<IngresosMensualesDTO> ingresosAnualesPorPlan = cuotaRepository.ingresosCadaMesPorPlan(2024);
     }
-
-
 
 
 }

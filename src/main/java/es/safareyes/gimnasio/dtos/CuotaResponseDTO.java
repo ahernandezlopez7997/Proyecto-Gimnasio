@@ -7,6 +7,6 @@ public record CuotaResponseDTO(
         String fechaPago,
         Boolean estado,
         PlanResponseDTO plan,
-        SocioResponseDTO idSocio
+        SocioResponseDTO socio
 ) {
 }

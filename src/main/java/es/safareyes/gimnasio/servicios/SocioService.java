@@ -1,21 +1,23 @@
 package es.safareyes.gimnasio.servicios;
 
+import es.safareyes.gimnasio.conversores.CuotaMapper;
 import es.safareyes.gimnasio.conversores.SocioMapper;
+import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
 import es.safareyes.gimnasio.dtos.SocioRequestDTO;
 import es.safareyes.gimnasio.dtos.SocioResponseDTO;
 import es.safareyes.gimnasio.dtos.SocioUpdateRequestDTO;
 import es.safareyes.gimnasio.excepciones.ElementoNoEncontrado;
 import es.safareyes.gimnasio.modelos.Socio;
+import es.safareyes.gimnasio.repositorios.ICuotaRepository;
 import es.safareyes.gimnasio.repositorios.IPlanRepository;
 import es.safareyes.gimnasio.repositorios.ISocioRepository;
 import es.safareyes.gimnasio.repositorios.IUsuarioRepository;
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
-import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -23,25 +25,27 @@ import java.util.List;
 public class SocioService {
 
     private ISocioRepository socioRepository;
+    private ICuotaRepository cuotaRepository;
     private IUsuarioRepository usuarioRepository;
     private IPlanRepository planRepository;
-    private SocioMapper mapper;
+    private SocioMapper socioMapper;
+    private CuotaMapper cuotaMapper;
 
 //    Consultamos socio por el dni o matricula (ENDPOINT 2)
     public List<SocioResponseDTO> consultarSocio(String dni, String matricula) {
-        return mapper.toDTO(socioRepository.filtroSocios(dni, matricula));
+        return socioMapper.toDTO(socioRepository.filtroSocios(dni, matricula));
     }
 
 //    Ficha del socio (ENDPOINT 3)
     public SocioResponseDTO fichaSocio(Integer id) {
-        return mapper.toDTO(socioRepository.findById(id)
+        return socioMapper.toDTO(socioRepository.findById(id)
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe el socio indicado")));
     }
 
 //    Dar de alta un socio (ENDPOINT 1)
     public void altaSocio(SocioRequestDTO dto) {
 //        Copiamos datos del DTO a la entidad
-        Socio socioNuevo = mapper.toEntity(dto);
+        Socio socioNuevo = socioMapper.toEntity(dto);
 
 //        La fecha se inicializa con la fecha actual
         socioNuevo.setFechaAlta(LocalDateTime.now());
@@ -62,7 +66,7 @@ public class SocioService {
         Socio socio = socioRepository.findById(id)
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe el socio indicado"));
 
-        mapper.actualizarDatos(dto, socio);
+        socioMapper.actualizarDatos(dto, socio);
 
         socio.setPlan(planRepository.findById(dto.idPlan())
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe el plan indicado")));
@@ -91,7 +95,13 @@ public class SocioService {
 
     }
 
-
-
+//    Consultar cuotas de socio (ENDPOINT 6)
+    public Page<CuotaResponseDTO> consultarCuotas(Integer id, Pageable pageable) {
+        if (!socioRepository.existsById(id)){
+            throw new ElementoNoEncontrado("No existe el socio indicado");
+        }
+        return cuotaRepository.historialCuotasSocio(id, pageable)
+                .map(cuotaMapper::toDTO);
+    }
 
 }

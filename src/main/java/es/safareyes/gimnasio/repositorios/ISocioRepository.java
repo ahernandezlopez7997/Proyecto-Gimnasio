@@ -42,7 +42,7 @@ public interface ISocioRepository extends JpaRepository<Socio, Integer> {
             "join usuario u on u.id = s.id_usuario \n" +
             "JOIN plan p ON s.id_plan  = p.id\n" +
             "WHERE s.id = 3")
-    List<FiltradoSocioPlanDTO> filtradoSocioPlan();
+    List<Socio> filtradoSocioPlan();
 
 //    Lista de socios activos
     List<Socio> findAllByEstadoTrue();

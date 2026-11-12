@@ -12,6 +12,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.repository.query.Param;
 
 import java.awt.print.Pageable;
 import java.time.LocalDate;
@@ -104,15 +105,9 @@ public class TestRepositorios {
 
     //    CONSULTA ENDPOINT 13
     @Test
-    void ComprobarAccesosPermitidos() {
+    void contarAccesosPermitidos() {
 
-        List<Acceso> accesosPermitidos = accesoRepository.findByFechaAccesoIsNotNullAndFechaSalidaIsNullAndPermisoTrue();
-    }
-
-    @Test
-    void ComprobarPlazasRestantes() {
-
-        Long plazasRestantes = accesoRepository.obtenerPlazasRestantes();
+        Integer accesosPermitidos = Math.toIntExact(accesoRepository.contarAccesosPermitidos(Permiso.PERMITIDO));
     }
 
     //    CONSULTA ENDPOINT 14

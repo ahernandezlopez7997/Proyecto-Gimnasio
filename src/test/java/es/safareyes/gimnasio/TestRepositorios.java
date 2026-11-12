@@ -1,10 +1,12 @@
 package es.safareyes.gimnasio;
 
+import es.safareyes.gimnasio.dtos.ActividadResponseDTO;
 import es.safareyes.gimnasio.dtos.FiltradoSocioPlanDTO;
 import es.safareyes.gimnasio.dtos.IngresosMensualesDTO;
-import es.safareyes.gimnasio.dtos.ListadoSociosDTO;
-import es.safareyes.gimnasio.dtos.SocioResponseDTO;
-import es.safareyes.gimnasio.modelos.*;
+import es.safareyes.gimnasio.modelos.Cuota;
+import es.safareyes.gimnasio.modelos.Permiso;
+import es.safareyes.gimnasio.modelos.Plan;
+import es.safareyes.gimnasio.modelos.Socio;
 import es.safareyes.gimnasio.repositorios.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,11 +14,8 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.repository.query.Param;
 
-import java.awt.print.Pageable;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @DataJpaTest
@@ -113,8 +112,11 @@ public class TestRepositorios {
     //    CONSULTA ENDPOINT 14
     @Test
     void BuscarActividades() {
-
-        List<Actividad> ActividadesDisponibles = actividadRepository.actividadesConPlazasLibres(LocalDate.of(2024, 6, 4));
+        LocalDate fecha = LocalDate.of(2024, 6, 4);
+        List<ActividadResponseDTO> actividadesDisponibles = actividadRepository.actividadesConPlazasLibres(
+                fecha.atStartOfDay(),
+                fecha.plusDays(1).atStartOfDay()
+        );
     }
 
     //    CONSULTA ENDPOINT 16

@@ -14,9 +14,7 @@ public class AccesoService {
     private IAccesoRepository repository;
 
     public AforoActualDTO consultarAforo() {
-        Integer accesosPermitidos = Math.toIntExact(
-                repository.contarAccesosPermitidos(Permiso.PERMITIDO)
-        );
+        Integer accesosPermitidos = repository.contarAccesosPermitidos(Permiso.PERMITIDO);
 
         return new AforoActualDTO(accesosPermitidos, 150);
     }

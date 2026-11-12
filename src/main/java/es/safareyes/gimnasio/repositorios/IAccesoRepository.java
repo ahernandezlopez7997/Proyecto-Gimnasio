@@ -21,6 +21,6 @@ public interface IAccesoRepository extends JpaRepository<Acceso, Integer> {
       AND a.fechaSalida IS NULL
       AND a.permiso = :permiso
     """)
-    long contarAccesosPermitidos(@Param("permiso") Permiso permiso);
+    int contarAccesosPermitidos(@Param("permiso") Permiso permiso);
 
 }

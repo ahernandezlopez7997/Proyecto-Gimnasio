@@ -1,7 +1,6 @@
 package es.safareyes.gimnasio.repositorios;
 
 import es.safareyes.gimnasio.dtos.FiltradoSocioPlanDTO;
-import es.safareyes.gimnasio.dtos.ListadoSociosDTO;
 import es.safareyes.gimnasio.modelos.Socio;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -33,16 +32,19 @@ public interface ISocioRepository extends JpaRepository<Socio, Integer> {
     List<Socio> filtroSocios(String dni, String matricula);
 
 //    Ficha del socio con su plan
-    @Query(nativeQuery = true,
-            value = "SELECT \n" +
-            "    s.id,\n" +
-            "    u.nombre AS Nombre,\n" +
-            "    p.nombre AS Plan\n" +
-            "FROM socio s\n" +
-            "join usuario u on u.id = s.id_usuario \n" +
-            "JOIN plan p ON s.id_plan  = p.id\n" +
-            "WHERE s.id = 3")
-    List<Socio> filtradoSocioPlan();
+//    Aqui se usa JPQL para hacer una consulta especifica sin cargar la entidad completa
+    @Query("""
+    SELECT new es.safareyes.gimnasio.dtos.FiltradoSocioPlanDTO(
+        s.id,
+        u.nombre,
+        p.nombre
+    )
+    FROM Socio s
+    JOIN s.usuario u
+    JOIN s.plan p
+    WHERE s.id = 3
+    """)
+    List<FiltradoSocioPlanDTO> filtradoSocioPlan();
 
 //    Lista de socios activos
     List<Socio> findAllByEstadoTrue();

@@ -1,16 +1,14 @@
 package es.safareyes.gimnasio.repositorios;
 
-import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
 import es.safareyes.gimnasio.dtos.IngresosMensualesDTO;
 import es.safareyes.gimnasio.modelos.Cuota;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import java.util.List;
 
 @Repository
@@ -53,9 +51,11 @@ public interface ICuotaRepository extends JpaRepository<Cuota, Integer> {
 
 //    Informa de ingresos (ENDPOINT 16)
     @Query("""
-    SELECT MONTH(c.fechaPago) AS mes,
-           c.plan.nombre AS nombrePlan,
-           SUM(c.precio) AS ingresos
+    SELECT new es.safareyes.gimnasio.dtos.IngresosMensualesDTO(
+           MONTH(c.fechaPago),
+           c.plan.nombre,
+           SUM(c.precio)
+    )
     FROM Cuota c
     WHERE YEAR(c.fechaPago) = :anio
       AND c.estado = true

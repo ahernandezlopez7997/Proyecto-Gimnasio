@@ -34,10 +34,9 @@ public class Usuario {
     @Column(name = "password")
     private String password;
 
-//Me daba error, estoy pendiente que Luis lo explique
-//    @Column(name = "rol")
-//    @Enumerated(EnumType.STRING)
-//    private Rol rol;
+    @Column(name = "rol")
+    @Enumerated(EnumType.STRING)
+    private Rol rol;
 
 
 }

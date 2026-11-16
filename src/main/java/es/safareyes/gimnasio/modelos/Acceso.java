@@ -25,12 +25,13 @@ public class Acceso {
     @Column(name = "fecha_hora_salida")
     private LocalDateTime fechaSalida;
 
+//    Preguntar a Luis como abarco el aforo para controlarlo y si es necesario el campo
     @Column(name = "aforo")
     private Integer aforo;
 
-//    Acceso permitido o no y la razon si es no.
+    @Enumerated(EnumType.STRING)
     @Column(name = "permiso", nullable = false)
-    private Boolean permiso;
+    private Permiso permiso;
 
     @ManyToOne
     @JoinColumn(name = "id_socio")

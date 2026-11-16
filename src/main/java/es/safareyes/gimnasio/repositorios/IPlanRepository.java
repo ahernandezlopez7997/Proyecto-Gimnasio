@@ -12,7 +12,7 @@ import java.util.List;
 public interface IPlanRepository extends JpaRepository<Plan, Integer> {
 
 //    ESTE REPOSITORIO SE HA USADO PARA LAS EXPLICACIONES DE LUIS. ESTAN COMPROBADOS Y FUNCIONANDO
-//    Consulta mediante el uso de Jps
+//    Consulta mediante el uso de Jpa
     List<Plan> findAllByNombreContaining(String nombre);
 
 //    Consulta elaborada mediante objeto java
@@ -23,8 +23,10 @@ public interface IPlanRepository extends JpaRepository<Plan, Integer> {
 
 
 
-//    Planes y precios
-    @Query(value = "SELECT * FROM plan WHERE nombre LIKE CONCAT('%', :nombre, '%') AND precio_mensual = :precio",
+//    Planes y precios (ENDPOINT 6)
+    @Query(value = "SELECT * FROM plan " +
+            "WHERE (:nombre IS NULL OR nombre LIKE CONCAT('%', :nombre, '%')) " +
+            "AND (:precio IS NULL OR precio_mensual = :precio)",
             nativeQuery = true)
     List<Plan> BuscarPorNombreYPrecio(@Param("nombre") String nombre, @Param("precio") Double precio);
 

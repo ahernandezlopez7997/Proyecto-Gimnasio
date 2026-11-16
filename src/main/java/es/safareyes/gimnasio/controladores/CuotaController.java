@@ -34,6 +34,6 @@ public class CuotaController {
     @PostMapping("/generar")
     public void generarCuotasMensuales(@RequestParam Integer mes,
                                        @RequestParam Integer anio) {
-        service.generarCuotasMensuales(mes, anio);
+        service.generarCuotasMensuales();
     }
 }

@@ -1,6 +1,7 @@
 package es.safareyes.gimnasio.controladores;
 
 import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
+import es.safareyes.gimnasio.dtos.IngresosMensualesDTO;
 import es.safareyes.gimnasio.modelos.Cuota;
 import es.safareyes.gimnasio.servicios.CuotaService;
 import lombok.AllArgsConstructor;
@@ -15,12 +16,18 @@ public class CuotaController {
 
     private CuotaService service;
 
-//    Conuslta morosos (ENDPOINT 10)
+//    Consulta morosos (ENDPOINT 10)
     @GetMapping("/pendientes")
     public List<CuotaResponseDTO> consultarMorosos(
             @RequestParam Integer mes,
             @RequestParam Integer anio) {
         return service.consultarMorosos(mes, anio);
+    }
+
+//    Informes de los ingresos
+    @GetMapping("/informes/ingresos")
+    public List<IngresosMensualesDTO> consultarIngresos(@RequestParam Integer anio) {
+        return service.consultarIngresos(anio);
     }
 
 }

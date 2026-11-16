@@ -49,12 +49,12 @@ public interface ICuotaRepository extends JpaRepository<Cuota, Integer> {
     List<Cuota> sociosPorPagar(@Param("mes")Integer mes,
                               @Param("anio")Integer anio);
 
-//    Informa de ingresos (ENDPOINT 16)
+//    Informe de ingresos (ENDPOINT 16)
     @Query("""
     SELECT new es.safareyes.gimnasio.dtos.IngresosMensualesDTO(
            MONTH(c.fechaPago),
            c.plan.nombre,
-           SUM(c.precio)
+           ROUND(SUM(c.precio), 2)
     )
     FROM Cuota c
     WHERE YEAR(c.fechaPago) = :anio
@@ -64,17 +64,4 @@ public interface ICuotaRepository extends JpaRepository<Cuota, Integer> {
     """)
     List<IngresosMensualesDTO> ingresosCadaMesPorPlan(@Param("anio") Integer anio);
 
-//    Consulta de los informes (comprobar con la de arriba)
-//    SELECT EXTRACT(MONTH FROM c.fecha_pago)::int AS mes,
-//    p.id                                  AS id_plan,
-//    p.nombre                              AS plan,
-//    COUNT(c.id)                           AS cuotas_pagadas,
-//    SUM(c.precio)                         AS ingresos
-//    FROM cuota c
-//    JOIN plan p ON p.id = c.id_plan
-//    WHERE c.estado = true
-//    AND c.fecha_pago >= make_date(:anio, 1, 1)
-//    AND c.fecha_pago <  make_date(:anio + 1, 1, 1)
-//    GROUP BY EXTRACT(MONTH FROM c.fecha_pago), p.id, p.nombre
-//    ORDER BY mes, p.nombre;
 }

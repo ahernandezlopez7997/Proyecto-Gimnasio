@@ -2,6 +2,7 @@ package es.safareyes.gimnasio.servicios;
 
 import es.safareyes.gimnasio.conversores.CuotaMapper;
 import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
+import es.safareyes.gimnasio.dtos.IngresosMensualesDTO;
 import es.safareyes.gimnasio.repositorios.ICuotaRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,10 @@ public class CuotaService {
         return repository.sociosPorPagar(mes, anio).stream()
                 .map(mapper::toDTO)
                 .toList();
+    }
+
+    public List<IngresosMensualesDTO> consultarIngresos(Integer anio) {
+        return repository.ingresosCadaMesPorPlan(anio);
     }
 
 }

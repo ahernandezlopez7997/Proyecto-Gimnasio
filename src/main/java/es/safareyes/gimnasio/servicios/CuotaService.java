@@ -23,8 +23,14 @@ public class CuotaService {
                 .toList();
     }
 
+//    Informes de ingresos (ENDPOINT 16)
     public List<IngresosMensualesDTO> consultarIngresos(Integer anio) {
         return repository.ingresosCadaMesPorPlan(anio);
+    }
+
+//    Generador de cuotas (ENDPOINT 7)
+    public void generarCuotasMensuales() {
+        
     }
 
 }

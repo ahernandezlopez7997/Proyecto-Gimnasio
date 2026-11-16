@@ -24,10 +24,16 @@ public class CuotaController {
         return service.consultarMorosos(mes, anio);
     }
 
-//    Informes de los ingresos
+//    Informes de los ingresos (ENDPOINT 16)
     @GetMapping("/informes/ingresos")
     public List<IngresosMensualesDTO> consultarIngresos(@RequestParam Integer anio) {
         return service.consultarIngresos(anio);
     }
 
+//    Generación de cuotas mensuales (ENDPOINT 7)
+    @PostMapping("/generar")
+    public void generarCuotasMensuales(@RequestParam Integer mes,
+                                       @RequestParam Integer anio) {
+        service.generarCuotasMensuales(mes, anio);
+    }
 }

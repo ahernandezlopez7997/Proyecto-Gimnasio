@@ -24,8 +24,8 @@ public class SocioController {
 
     //    Dar de alta a un socio (ENDPOINT 1)
     @PostMapping
-    public void altaSocio(@Valid @RequestBody SocioRequestDTO json) {
-        service.altaSocio(json);
+    public void altaSocio(@Valid @RequestBody SocioRequestDTO dto) {
+        service.altaSocio(dto);
     }
 
     //    Listado con filtros (ENDPOINT 2)
@@ -43,8 +43,8 @@ public class SocioController {
 
     //    Modificar un socio (ENDPOINT 4)
     @PutMapping("/{id}")
-    public void modificarSocio(@PathVariable Integer id, @Valid @RequestBody SocioUpdateRequestDTO json) {
-        service.modificarSocio(id, json);
+    public void modificarSocio(@PathVariable Integer id, @Valid @RequestBody SocioUpdateRequestDTO dto) {
+        service.modificarSocio(id, dto);
     }
 
 //    Borrado fisico

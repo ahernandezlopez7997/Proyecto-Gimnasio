@@ -1,12 +1,10 @@
 package es.safareyes.gimnasio.controladores;
 
-import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
-import es.safareyes.gimnasio.dtos.GeneradorCuotasDTO;
-import es.safareyes.gimnasio.dtos.GeneradorCuotasRequestDTO;
-import es.safareyes.gimnasio.dtos.IngresosMensualesDTO;
+import es.safareyes.gimnasio.dtos.*;
 import es.safareyes.gimnasio.modelos.Cuota;
 import es.safareyes.gimnasio.servicios.CuotaService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,5 +35,11 @@ public class CuotaController {
     @PostMapping("/generar")
     public GeneradorCuotasDTO generarCuotasMensuales(@Valid @ModelAttribute GeneradorCuotasRequestDTO dto) {
         return service.generarCuotasMensuales(dto);
+    }
+
+//    Pago de cuotas (ENDPOINT 8)
+    @PostMapping("/pagar/{id}")
+    public CuotaResponseDTO pagarCuota(@PathVariable Integer id) {
+        return service.pagarCuota(id);
     }
 }

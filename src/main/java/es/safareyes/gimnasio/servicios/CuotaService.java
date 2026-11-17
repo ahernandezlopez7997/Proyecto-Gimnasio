@@ -1,10 +1,9 @@
 package es.safareyes.gimnasio.servicios;
 
 import es.safareyes.gimnasio.conversores.CuotaMapper;
-import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
-import es.safareyes.gimnasio.dtos.GeneradorCuotasDTO;
-import es.safareyes.gimnasio.dtos.GeneradorCuotasRequestDTO;
-import es.safareyes.gimnasio.dtos.IngresosMensualesDTO;
+import es.safareyes.gimnasio.dtos.*;
+import es.safareyes.gimnasio.excepciones.ElementoDuplicado;
+import es.safareyes.gimnasio.excepciones.ElementoNoEncontrado;
 import es.safareyes.gimnasio.modelos.Cuota;
 import es.safareyes.gimnasio.modelos.Socio;
 import es.safareyes.gimnasio.repositorios.ICuotaRepository;
@@ -13,6 +12,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.util.ArrayList;
@@ -58,7 +58,7 @@ public class CuotaService {
             }
         }
 
-//        Generar cuotas
+//        Generar las cuotas
         List<Cuota> cuotasGeneradas = new ArrayList<>();
 
 //        Comprobar si el socio tiene cuota en la fecha
@@ -88,6 +88,20 @@ public class CuotaService {
                 sociosInactivados
         );
         
+    }
+
+//    Pagado de cuotas (ENDPOINT 8)
+    @Transactional
+    public CuotaResponseDTO pagarCuota(Integer id) {
+        Cuota cuotaAPagar = cuotaRepository.findById(id)
+                .orElseThrow(() -> new ElementoNoEncontrado("No existe la cuota" + id));
+
+        if (Boolean.TRUE.equals(cuotaAPagar.getEstado())) {
+            throw new ElementoDuplicado("La cuota ya está pagada");
+        }
+        cuotaAPagar.setEstado(Boolean.TRUE);
+        cuotaAPagar.setFechaPago(LocalDateTime.now());
+        return mapper.toDTO(cuotaAPagar);
     }
 
 }

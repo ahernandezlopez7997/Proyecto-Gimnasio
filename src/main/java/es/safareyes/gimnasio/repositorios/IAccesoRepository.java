@@ -7,20 +7,42 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
 public interface IAccesoRepository extends JpaRepository<Acceso, Integer> {
 
 //    Esta consulta muestra los accesos permitidos y que la persona aun esta dentro del gimnasio.
-
     @Query("""
     SELECT COUNT(a)
     FROM Acceso a
-    WHERE a.fechaAcceso IS NOT NULL
-      AND a.fechaSalida IS NULL
-      AND a.permiso = :permiso
+    WHERE a.permiso = :permiso
+        AND a.fechaAcceso >= :inicio
+        AND a.fechaAcceso < :fin
+        AND a.fechaSalida IS NULL
     """)
-    int contarAccesosPermitidos(@Param("permiso") Permiso permiso);
+    Integer contarAccesosPermitidos(
+            @Param("permiso") Permiso permiso,
+            @Param("inicio") LocalDateTime inicio,
+            @Param("fin") LocalDateTime fin
+    );
+
+//    Consultar socios por id
+    List<Acceso> findBySocioId(Integer socioId);
+
+//    Consulta si el socio esta dentro del gimnasio
+    @Query("""
+        SELECT COUNT(a) > 0
+        FROM Acceso a
+        WHERE a.socio.id = :socioId
+          AND a.permiso = :permiso
+          AND a.fechaAcceso IS NOT NULL
+          AND a.fechaSalida IS NULL
+    """)
+    Boolean YaEstaDentroDelGimnasio(
+            @Param("socioId") Integer id,
+            @Param("permiso") Permiso permiso
+            );
 
 }

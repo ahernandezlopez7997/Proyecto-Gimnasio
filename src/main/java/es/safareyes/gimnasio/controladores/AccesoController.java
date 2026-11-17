@@ -1,23 +1,28 @@
 package es.safareyes.gimnasio.controladores;
 
-import es.safareyes.gimnasio.conversores.AccesoMapper;
+import es.safareyes.gimnasio.dtos.AccesoRequestDTO;
 import es.safareyes.gimnasio.dtos.AccesoResponseDTO;
 import es.safareyes.gimnasio.dtos.AforoActualDTO;
-import es.safareyes.gimnasio.servicios.AccesoService;
+import es.safareyes.gimnasio.servicios.AccesoServiceImpl;
+import es.safareyes.gimnasio.servicios.IAccesoService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/accesos")
 @AllArgsConstructor
 public class AccesoController {
 
-    private AccesoService service;
+    private IAccesoService service;
 
     @GetMapping("/aforo")
     public AforoActualDTO consultarAforo() {
         return service.consultarAforo();
+    }
+
+    @PostMapping("/entrada")
+    public AccesoResponseDTO registroEntrada(@Valid @RequestBody AccesoRequestDTO dto) {
+        return service.registrarEntrada(dto);
     }
 }

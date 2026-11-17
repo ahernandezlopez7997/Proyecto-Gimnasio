@@ -1,0 +1,98 @@
+package es.safareyes.gimnasio.servicios;
+
+import es.safareyes.gimnasio.conversores.AccesoMapper;
+import es.safareyes.gimnasio.dtos.AccesoRequestDTO;
+import es.safareyes.gimnasio.dtos.AccesoResponseDTO;
+import es.safareyes.gimnasio.dtos.AforoActualDTO;
+import es.safareyes.gimnasio.excepciones.ElementoNoEncontrado;
+import es.safareyes.gimnasio.modelos.Acceso;
+import es.safareyes.gimnasio.modelos.Permiso;
+import es.safareyes.gimnasio.modelos.Socio;
+import es.safareyes.gimnasio.repositorios.IAccesoRepository;
+import es.safareyes.gimnasio.repositorios.ICuotaRepository;
+import es.safareyes.gimnasio.repositorios.ISocioRepository;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+@AllArgsConstructor
+@Slf4j
+public class AccesoServiceImpl implements IAccesoService {
+
+    private IAccesoRepository accesoRepository;
+    private ICuotaRepository cuotaRepository;
+    private ISocioRepository socioRepository;
+    private AccesoMapper mapper;
+
+//    Consultamos el aforo a lo largo del dia
+    @Override
+    public AforoActualDTO consultarAforo() {
+        LocalDateTime inicio = LocalDate.now().atStartOfDay();
+        LocalDateTime fin = LocalDate.now().plusDays(1).atStartOfDay();
+        Integer accesosPermitidos = accesoRepository.contarAccesosPermitidos(Permiso.PERMITIDO, inicio, fin);
+
+        return new AforoActualDTO(accesosPermitidos, 150);
+    }
+
+//    Metodo para registrar la entrada de un socio (ENDPOINT 11)
+    @Override
+    @Transactional
+    public AccesoResponseDTO registrarEntrada(AccesoRequestDTO dto) {
+//        Buscamos el socio
+        List<Socio> socios = socioRepository.findByDni(dto.dni());
+
+//        Si no existe el socio, lanzamos una excepcion
+        if (socios.isEmpty()) {
+            throw new ElementoNoEncontrado("No existe un socio con el dni " + dto.dni());
+        }
+
+//        Guardamos el intento de acceso y gestionamos los intervalos
+        Socio socio = socios.get(0);
+        LocalDateTime ahora = LocalDateTime.now();
+
+        LocalDate hoy = ahora.toLocalDate();
+        LocalDateTime inicioDia = hoy.atStartOfDay();
+        LocalDateTime finDia = hoy.plusDays(1).atStartOfDay();
+
+        LocalDateTime inicioMes = hoy.withDayOfMonth(1).atStartOfDay();
+        LocalDateTime finMes = inicioMes.plusMonths(1);
+
+        Integer aforoActual = accesoRepository.contarAccesosPermitidos(
+                Permiso.PERMITIDO, inicioDia, finDia
+        );
+
+        Permiso permiso;
+
+        if (!Boolean.TRUE.equals(socio.getEstado())) {
+            permiso = Permiso.INACTIVO;
+        } else if (!Boolean.TRUE.equals(cuotaRepository.cuotaDelMesPagada(
+                socio.getId(), inicioMes, finMes))) {
+            permiso = Permiso.CUOTA_PENDIENTE;
+        } else if (Boolean.TRUE.equals(accesoRepository.YaEstaDentroDelGimnasio(
+                socio.getId(), Permiso.PERMITIDO))) {
+            permiso = Permiso.YA_DENTRO;
+        } else if (aforoActual >= 150) {
+            permiso = Permiso.AFORO_COMPLETO;
+        } else {
+            permiso = Permiso.PERMITIDO;
+        }
+
+        Acceso acceso = new Acceso();
+        acceso.setSocio(socio);
+        acceso.setFechaAcceso(ahora);
+        acceso.setPermiso(permiso);
+
+        Acceso accesoGuardado = accesoRepository.save(acceso);
+
+        return mapper.toDTO(accesoGuardado);
+    }
+
+
+
+}

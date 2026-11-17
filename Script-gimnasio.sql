@@ -270,7 +270,7 @@ VALUES
     ('2024-06-10 18:10:00', null, 85, 'PERMITIDO', 8),
     ('2024-06-10 18:20:00', null, 98, 'PERMITIDO', 9),
     -- Intentos rechazados
-    (null, null, 103, 'YA_DENTRO', 9),           -- Inés ya está dentro y vuelve a pasar el DNI
+    ('2024-06-10 18:10:00', null, 103, 'YA_DENTRO', 9),           -- Inés ya está dentro y vuelve a pasar el DNI
     (null, null, 95, 'INACTIVO', 4),             -- Sofía: socia inactiva por impago
     (null, null, 100, 'CUOTA_PENDIENTE', 5),     -- Lucía: no ha pagado la cuota de junio
     (null, null, 101, 'INACTIVO', 10),           -- Iván: se dio de baja

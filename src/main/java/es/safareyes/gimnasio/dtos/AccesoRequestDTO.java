@@ -1,14 +1,16 @@
 package es.safareyes.gimnasio.dtos;
 
 import es.safareyes.gimnasio.modelos.Permiso;
+import es.safareyes.gimnasio.validaciones.DniValido;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
 public record AccesoRequestDTO(
-        LocalDateTime fechaAcceso,
-        LocalDateTime fechaSalida,
-        Permiso permiso,
-        Integer idSocio
+        @NotBlank
+        @DniValido
+        String dni
 
 ) {
 }

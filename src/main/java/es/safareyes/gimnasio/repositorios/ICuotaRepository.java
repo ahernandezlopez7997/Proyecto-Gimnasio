@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
@@ -79,6 +80,21 @@ public interface ICuotaRepository extends JpaRepository<Cuota, Integer> {
             @Param("socioId") Integer socioId,
             @Param("mes") Integer mes,
             @Param("anio") Integer anio
+    );
+
+//    Comprobar que el socio esta al dia de pagos
+    @Query("""
+        SELECT COUNT(c) > 0 
+        FROM Cuota c
+        WHERE c.socio.id = :socioId
+          AND c.estado = true
+          AND c.fecha >= :inicio
+          AND c.fecha < :fin
+    """)
+    Boolean cuotaDelMesPagada(
+            @Param("socioId") Integer socioId,
+            @Param("inicio") LocalDateTime inicio,
+            @Param("fin")LocalDateTime fin
     );
 
 }

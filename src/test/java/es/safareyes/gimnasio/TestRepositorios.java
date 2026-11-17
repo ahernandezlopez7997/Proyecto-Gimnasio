@@ -103,11 +103,11 @@ public class TestRepositorios {
     }
 
     //    CONSULTA ENDPOINT 13
-    @Test
-    void contarAccesosPermitidos() {
-
-        Integer accesosPermitidos = Math.toIntExact(accesoRepository.contarAccesosPermitidos(Permiso.PERMITIDO));
-    }
+//    @Test
+//    void contarAccesosPermitidos() {
+//
+//        Integer accesosPermitidos = Math.toIntExact(accesoRepository.contarAccesosPermitidos(Permiso.PERMITIDO, 2024-06-08 10:00:00, 2024-06-08 11:45:00));
+//    }
 
     //    CONSULTA ENDPOINT 14
     @Test

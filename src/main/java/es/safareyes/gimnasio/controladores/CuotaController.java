@@ -1,9 +1,12 @@
 package es.safareyes.gimnasio.controladores;
 
 import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
+import es.safareyes.gimnasio.dtos.GeneradorCuotasDTO;
+import es.safareyes.gimnasio.dtos.GeneradorCuotasRequestDTO;
 import es.safareyes.gimnasio.dtos.IngresosMensualesDTO;
 import es.safareyes.gimnasio.modelos.Cuota;
 import es.safareyes.gimnasio.servicios.CuotaService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,8 +35,7 @@ public class CuotaController {
 
 //    Generación de cuotas mensuales (ENDPOINT 7)
     @PostMapping("/generar")
-    public void generarCuotasMensuales(@RequestParam Integer mes,
-                                       @RequestParam Integer anio) {
-        service.generarCuotasMensuales();
+    public GeneradorCuotasDTO generarCuotasMensuales(@Valid @ModelAttribute GeneradorCuotasRequestDTO dto) {
+        return service.generarCuotasMensuales(dto);
     }
 }

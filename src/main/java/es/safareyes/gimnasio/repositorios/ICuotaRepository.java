@@ -64,4 +64,21 @@ public interface ICuotaRepository extends JpaRepository<Cuota, Integer> {
     """)
     List<IngresosMensualesDTO> ingresosCadaMesPorPlan(@Param("anio") Integer anio);
 
+//    Metodo para saber numero de impagos de un socio
+    Integer countBySocioIdAndEstadoFalse(Integer socioId);
+
+//    Metodo para comprobar si existe una cuota en un mes y anio determinados (RN-03 y RN-04)
+    @Query("""
+        SELECT COUNT(c) > 0 
+        FROM Cuota c
+        WHERE c.socio.id = :socioId
+          AND MONTH(c.fecha) = :mes
+          AND YEAR(c.fecha) = :anio
+    """)
+    Boolean existeCuotaEnLaFecha(
+            @Param("socioId") Integer socioId,
+            @Param("mes") Integer mes,
+            @Param("anio") Integer anio
+    );
+
 }

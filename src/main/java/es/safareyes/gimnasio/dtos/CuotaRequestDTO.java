@@ -1,4 +1,11 @@
 package es.safareyes.gimnasio.dtos;
 
-public record CuotaRequestDTO() {
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+public record CuotaRequestDTO(
+        @NotNull
+        @Positive
+        Integer idCuota
+) {
 }

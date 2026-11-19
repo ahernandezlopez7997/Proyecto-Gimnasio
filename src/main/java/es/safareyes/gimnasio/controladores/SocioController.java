@@ -54,6 +54,8 @@ public class SocioController {
 //    }
 
 //    Borrado logico (ENDPOINT 5)
+//    Alternar estado de socio? Un socio inactivo que pague atrasos sigue sin poder entrar
+
     @PatchMapping("/{id}")
     public Map<String, String> eliminarSocio(@PathVariable Integer id) {
         service.eliminarSocio(id);

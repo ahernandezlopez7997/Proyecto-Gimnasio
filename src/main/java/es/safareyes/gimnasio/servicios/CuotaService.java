@@ -92,9 +92,9 @@ public class CuotaService {
 
 //    Pagado de cuotas (ENDPOINT 8)
     @Transactional
-    public CuotaResponseDTO pagarCuota(Integer id) {
-        Cuota cuotaAPagar = cuotaRepository.findById(id)
-                .orElseThrow(() -> new ElementoNoEncontrado("No existe la cuota" + id));
+    public CuotaResponseDTO pagarCuota(Integer idCuota) {
+        Cuota cuotaAPagar = cuotaRepository.findById(idCuota)
+                .orElseThrow(() -> new ElementoNoEncontrado("No existe la cuota " + idCuota));
 
         if (Boolean.TRUE.equals(cuotaAPagar.getEstado())) {
             throw new ElementoDuplicado("La cuota ya está pagada");

@@ -38,8 +38,8 @@ public class CuotaController {
     }
 
 //    Pago de cuotas (ENDPOINT 8)
-    @PostMapping("/pagar/{id}")
-    public CuotaResponseDTO pagarCuota(@PathVariable Integer id) {
-        return service.pagarCuota(id);
+    @PostMapping("/pagar")
+    public CuotaResponseDTO pagarCuota(@Valid @RequestBody CuotaRequestDTO dto) {
+        return service.pagarCuota(dto.idCuota());
     }
 }

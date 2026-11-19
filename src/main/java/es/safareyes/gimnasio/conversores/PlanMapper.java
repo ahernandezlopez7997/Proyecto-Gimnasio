@@ -17,7 +17,8 @@ public interface PlanMapper {
     List<PlanResponseDTO> toDTO(List<Plan> entities);
 
     /**
-     * Las etiquetas tienen que ser iguales, si no lo son, se puede usar @Mapping para mapear los atributos de un objeto a otro.
+     * Las etiquetas tienen que ser iguales, si no lo son, se puede usar
+     * @Mapping para mapear los atributos de un objeto a otro.
      * @Mapping(source = "id", target = "idPlan")
      * PlanResponseDTO toDTO(Plan entity);
      *

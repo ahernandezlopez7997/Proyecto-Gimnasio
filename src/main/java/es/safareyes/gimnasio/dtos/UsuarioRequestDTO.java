@@ -1,4 +1,12 @@
 package es.safareyes.gimnasio.dtos;
 
-public record UsuarioRequestDTO() {
+import es.safareyes.gimnasio.modelos.Rol;
+
+public record UsuarioRequestDTO(
+        String nombre,
+        String apellidos,
+        String email,
+        String password,
+        String confirmPassword
+) {
 }

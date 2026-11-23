@@ -1,4 +1,6 @@
 package es.safareyes.gimnasio.dtos;
 
-public record UsuarioResponseDTO() {
+public record UsuarioResponseDTO(
+        String token
+) {
 }

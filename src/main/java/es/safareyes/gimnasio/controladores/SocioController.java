@@ -1,6 +1,7 @@
 package es.safareyes.gimnasio.controladores;
 
 import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
+import es.safareyes.gimnasio.dtos.EstadoSocioRequestDTO;
 import es.safareyes.gimnasio.dtos.SocioRequestDTO;
 import es.safareyes.gimnasio.dtos.SocioResponseDTO;
 import es.safareyes.gimnasio.dtos.SocioUpdateRequestDTO;
@@ -54,13 +55,11 @@ public class SocioController {
 //    }
 
 //    Borrado logico (ENDPOINT 5)
-//    Alternar estado de socio? Un socio inactivo que pague atrasos sigue sin poder entrar
 
-    @PatchMapping("/{id}")
-    public Map<String, String> eliminarSocio(@PathVariable Integer id) {
-        service.eliminarSocio(id);
-//        Mandamos un json para que se sepa que el cambio de estado se ha realizado.
-        return Map.of("mensaje", "Cambio de estado del socio realizado.");
+    @PatchMapping("/{id}/estado")
+    public Map<String, String> cambiarEstadoSocio(@PathVariable Integer id, @Valid @RequestBody EstadoSocioRequestDTO dto) {
+        service.cambiarEstadoSocio(id, dto.estado());
+        return Map.of("mensaje", "Estado del socio actualizado.");
     }
 
 

@@ -88,10 +88,10 @@ public class SocioService {
 
 //    Metodo de borrado logico (ENDPOINT 5)
 //    Alternar estado de socio? Un socio inactivo que pague atrasos sigue sin poder entrar
-    public void eliminarSocio(Integer id) {
+    public void cambiarEstadoSocio(Integer id, Boolean estado) {
         Socio socio = socioRepository.findById(id)
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe el socio indicado"));
-        socio.setEstado(false);
+        socio.setEstado(estado);
         socioRepository.save(socio);
 
     }

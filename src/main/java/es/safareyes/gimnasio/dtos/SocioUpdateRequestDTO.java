@@ -13,8 +13,7 @@ public record SocioUpdateRequestDTO(
         @Max(value = 999999999)
         Integer telefono,
 
-        @NotBlank(message = "Matricula obligatoria")
-        @Pattern(regexp = "\\d{4}[BCDFGHJKLMNPQRSTVWXYZ]{3}",
+        @Pattern(regexp = "\\d{4}[BCDFGHJKLMNPRSTVWXYZ]{3}",
                 message = "Formato de matrícula: 2546BCD"
         )
         String matricula,

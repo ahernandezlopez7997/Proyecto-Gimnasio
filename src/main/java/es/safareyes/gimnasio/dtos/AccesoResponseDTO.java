@@ -7,7 +7,6 @@ import java.time.LocalDateTime;
 public record AccesoResponseDTO(
         Integer id,
         LocalDateTime fechaAcceso,
-        LocalDateTime fechaSalida,
         Permiso permiso,
         Integer idSocio
 ) {

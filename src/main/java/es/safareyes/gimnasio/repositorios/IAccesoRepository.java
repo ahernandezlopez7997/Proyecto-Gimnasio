@@ -45,4 +45,18 @@ public interface IAccesoRepository extends JpaRepository<Acceso, Integer> {
             @Param("permiso") Permiso permiso
             );
 
+//    Consulta del acceso de socios dentro del gimnasio
+    @Query("""
+        SELECT a
+        FROM Acceso a
+        WHERE a.socio.id = :socioId
+          AND a.permiso = :permiso
+          AND a.fechaAcceso IS NOT NULL
+          AND a.fechaSalida IS NULL
+        ORDER BY a.fechaAcceso DESC
+    """)
+    List<Acceso> buscarSociosDentroDelGimnasio(
+            @Param("socioId") Integer socioId,
+            @Param("permiso") Permiso permiso
+    );
 }

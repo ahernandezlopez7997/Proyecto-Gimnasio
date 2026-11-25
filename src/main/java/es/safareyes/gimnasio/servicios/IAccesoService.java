@@ -2,6 +2,7 @@ package es.safareyes.gimnasio.servicios;
 
 import es.safareyes.gimnasio.dtos.AccesoRequestDTO;
 import es.safareyes.gimnasio.dtos.AccesoResponseDTO;
+import es.safareyes.gimnasio.dtos.AccesoSalidaDTO;
 import es.safareyes.gimnasio.dtos.AforoActualDTO;
 
 public interface IAccesoService {
@@ -11,5 +12,5 @@ public interface IAccesoService {
 //    Registra el intento de entrada a FitZone
     AccesoResponseDTO registrarEntrada(AccesoRequestDTO dto);
 //    Registra el intento de salida de FitZone
-//    AccesoResponseDTO registrarSalida(AccesoRequestDTO dto);
+    AccesoSalidaDTO registrarSalida(AccesoRequestDTO dto);
 }

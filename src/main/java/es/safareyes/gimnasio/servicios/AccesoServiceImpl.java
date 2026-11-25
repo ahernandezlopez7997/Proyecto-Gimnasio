@@ -3,8 +3,10 @@ package es.safareyes.gimnasio.servicios;
 import es.safareyes.gimnasio.conversores.AccesoMapper;
 import es.safareyes.gimnasio.dtos.AccesoRequestDTO;
 import es.safareyes.gimnasio.dtos.AccesoResponseDTO;
+import es.safareyes.gimnasio.dtos.AccesoSalidaDTO;
 import es.safareyes.gimnasio.dtos.AforoActualDTO;
 import es.safareyes.gimnasio.excepciones.ElementoNoEncontrado;
+import es.safareyes.gimnasio.excepciones.RNException;
 import es.safareyes.gimnasio.modelos.Acceso;
 import es.safareyes.gimnasio.modelos.Permiso;
 import es.safareyes.gimnasio.modelos.Socio;
@@ -30,7 +32,7 @@ public class AccesoServiceImpl implements IAccesoService {
     private ISocioRepository socioRepository;
     private AccesoMapper mapper;
 
-//    Consultamos el aforo a lo largo del dia
+    //    Consultamos el aforo a lo largo del dia
     @Override
     public AforoActualDTO consultarAforo() {
         LocalDateTime inicio = LocalDate.now().atStartOfDay();
@@ -40,7 +42,7 @@ public class AccesoServiceImpl implements IAccesoService {
         return new AforoActualDTO(accesosPermitidos, 150);
     }
 
-//    Metodo para registrar la entrada de un socio (ENDPOINT 11)
+    //    Metodo para registrar la entrada de un socio (ENDPOINT 11)
     @Override
     @Transactional
     public AccesoResponseDTO registrarEntrada(AccesoRequestDTO dto) {
@@ -93,6 +95,31 @@ public class AccesoServiceImpl implements IAccesoService {
         return mapper.toDTO(accesoGuardado);
     }
 
+//    Metodo para controlar las salidas del gimnasio
+    @Override
+    @Transactional
+    public AccesoSalidaDTO registrarSalida(AccesoRequestDTO dto) {
+        List<Socio> socios = socioRepository.findByDni(dto.dni());
+
+        if (socios.isEmpty()) {
+            throw new ElementoNoEncontrado("No se ha encontrado ningún socio con el DNI " + dto.dni());
+        }
+
+//        Una vez que se ha encontrado el socio lo guardamos en la variable.
+        Socio socio = socios.get(0);
+
+        List<Acceso> accesosAbiertos = accesoRepository
+                .buscarSociosDentroDelGimnasio(socio.getId(), Permiso.PERMITIDO);
+
+        if (accesosAbiertos.isEmpty()) {
+            throw new RNException("El socio no está dentro del gimnasio");
+        }
+
+        Acceso acceso = accesosAbiertos.get(0);
+        acceso.setFechaSalida(LocalDateTime.now());
+
+        return mapper.toSalidaDTO(acceso);
+    }
 
 
 }

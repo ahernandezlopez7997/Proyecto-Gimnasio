@@ -2,6 +2,7 @@ package es.safareyes.gimnasio.controladores;
 
 import es.safareyes.gimnasio.dtos.AccesoRequestDTO;
 import es.safareyes.gimnasio.dtos.AccesoResponseDTO;
+import es.safareyes.gimnasio.dtos.AccesoSalidaDTO;
 import es.safareyes.gimnasio.dtos.AforoActualDTO;
 import es.safareyes.gimnasio.servicios.AccesoServiceImpl;
 import es.safareyes.gimnasio.servicios.IAccesoService;
@@ -25,4 +26,10 @@ public class AccesoController {
     public AccesoResponseDTO registroEntrada(@Valid @RequestBody AccesoRequestDTO dto) {
         return service.registrarEntrada(dto);
     }
+
+    @PostMapping("/salida")
+    public AccesoSalidaDTO registrarSalida(@Valid @RequestBody AccesoRequestDTO dto) {
+        return service.registrarSalida(dto);
+    }
+
 }

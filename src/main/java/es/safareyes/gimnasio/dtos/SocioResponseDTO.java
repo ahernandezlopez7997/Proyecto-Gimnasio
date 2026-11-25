@@ -9,7 +9,8 @@ public record SocioResponseDTO(
         Integer telefono,
         String email,
         String matricula,
-        Boolean estado
+        Boolean estado,
+        String plan
 //        Tengo que traeme los datos del usuario
 ) {
 }

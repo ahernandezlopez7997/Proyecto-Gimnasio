@@ -25,6 +25,8 @@ public interface SocioMapper {
 
 
 //    Convierte el DTO en una entidad Socio.
+    @Mapping(target = "usuario", ignore = true)
+    @Mapping(target = "plan", ignore = true)
     Socio toEntity(SocioResponseDTO dto);
 
 
@@ -35,6 +37,7 @@ public interface SocioMapper {
     @Mapping(source = "usuario.nombre", target = "nombre")
     @Mapping(source = "usuario.apellidos", target = "apellidos")
     @Mapping(source = "usuario.email", target = "email")
+    @Mapping(source = "plan.nombre", target = "plan")
     SocioResponseDTO toDTO(Socio entity);
 
 

@@ -25,10 +25,6 @@ public class Acceso {
     @Column(name = "fecha_hora_salida")
     private LocalDateTime fechaSalida;
 
-//    Preguntar a Luis como abarco el aforo para controlarlo y si es necesario el campo
-    @Column(name = "aforo")
-    private Integer aforo;
-
     @Enumerated(EnumType.STRING)
     @Column(name = "permiso", nullable = false)
     private Permiso permiso;

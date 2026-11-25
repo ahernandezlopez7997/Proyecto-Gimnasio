@@ -8,7 +8,6 @@ public record AccesoResponseDTO(
         Integer id,
         LocalDateTime fechaAcceso,
         LocalDateTime fechaSalida,
-        Integer aforo,
         Permiso permiso,
         Integer idSocio
 ) {

@@ -4,6 +4,7 @@ import es.safareyes.gimnasio.conversores.UsuarioMapper;
 import es.safareyes.gimnasio.dtos.UsuarioLoginDTO;
 import es.safareyes.gimnasio.dtos.UsuarioRequestDTO;
 import es.safareyes.gimnasio.dtos.UsuarioResponseDTO;
+import es.safareyes.gimnasio.excepciones.ElementoDuplicado;
 import es.safareyes.gimnasio.excepciones.RNException;
 import es.safareyes.gimnasio.modelos.Rol;
 import es.safareyes.gimnasio.modelos.Usuario;
@@ -15,6 +16,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.Locale;
 
 @Service
 @AllArgsConstructor
@@ -36,11 +39,14 @@ public class UsuarioService implements UserDetailsService {
             throw new RNException("Las contraseñas no coinciden");
         }
 
-        if (repository.existsByEmailIgnoreCase(dto.email())){
-            throw new RNException("El email ya está en uso");
+//        Comprobamos los email con el mismo formato
+        String email = dto.email().trim().toLowerCase(Locale.ROOT);
+        if (repository.existsByEmailIgnoreCase(email)){
+            throw new ElementoDuplicado("El email ya está en uso");
         }
 
         Usuario usuario = mapper.toEntity(dto);
+        usuario.setEmail(email);
         usuario.setRol(Rol.SOCIO);
         usuario.setPassword(passwordEncoder.encode(dto.password()));
         repository.save(usuario);

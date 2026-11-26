@@ -4,6 +4,7 @@ import es.safareyes.gimnasio.dtos.UsuarioLoginDTO;
 import es.safareyes.gimnasio.dtos.UsuarioRequestDTO;
 import es.safareyes.gimnasio.dtos.UsuarioResponseDTO;
 import es.safareyes.gimnasio.servicios.UsuarioService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -19,7 +20,7 @@ public class UsuarioController {
 
 
     @PostMapping("/registro")
-    public void registrarUsuario(@RequestBody UsuarioRequestDTO dto) {
+    public void registrarUsuario(@Valid @RequestBody UsuarioRequestDTO dto) {
         service.guardarUsuario(dto);
     }
 

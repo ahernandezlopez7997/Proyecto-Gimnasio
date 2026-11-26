@@ -6,8 +6,10 @@ import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
 import es.safareyes.gimnasio.dtos.SocioRequestDTO;
 import es.safareyes.gimnasio.dtos.SocioResponseDTO;
 import es.safareyes.gimnasio.dtos.SocioUpdateRequestDTO;
+import es.safareyes.gimnasio.excepciones.ElementoDuplicado;
 import es.safareyes.gimnasio.excepciones.ElementoNoEncontrado;
 import es.safareyes.gimnasio.modelos.Socio;
+import es.safareyes.gimnasio.modelos.Usuario;
 import es.safareyes.gimnasio.repositorios.ICuotaRepository;
 import es.safareyes.gimnasio.repositorios.IPlanRepository;
 import es.safareyes.gimnasio.repositorios.ISocioRepository;
@@ -16,9 +18,11 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Locale;
 
 @Service
 @AllArgsConstructor
@@ -44,9 +48,15 @@ public class SocioService {
 
 //    Dar de alta un socio (ENDPOINT 1)
     public void altaSocio(SocioRequestDTO dto) {
+
+//        Comprobamos que no existe un socio con ese DNI
+        List<Socio> socios = socioRepository.findByDni(dto.dni());
+        if (!socios.isEmpty()){
+            throw new ElementoDuplicado("Ya existe un socio con ese DNI");
+        }
+
 //        Copiamos datos del DTO a la entidad
         Socio socioNuevo = socioMapper.toEntity(dto);
-
 //        La fecha se inicializa con la fecha actual
         socioNuevo.setFechaAlta(LocalDateTime.now());
 
@@ -58,13 +68,20 @@ public class SocioService {
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe el plan indicado")));
 
 //        Se guarda y se convierte la entidad a DTO response.
-        Socio guardarSocio = socioRepository.save(socioNuevo);
+        socioRepository.save(socioNuevo);
     }
 
 //    Modificar contacto, plan o matricula de socio (ENDPOINT 4)
+    @Transactional
     public void modificarSocio(Integer id, SocioUpdateRequestDTO dto) {
         Socio socio = socioRepository.findById(id)
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe el socio indicado"));
+
+        String email = dto.email().trim().toLowerCase(Locale.ROOT);
+
+        if (usuarioRepository.existsByEmailIgnoreCaseAndIdNot(email, socio.getUsuario().getId())){
+            throw new ElementoDuplicado("Ya existe un usuario con ese email");
+        }
 
         socioMapper.actualizarDatos(dto, socio);
 
@@ -73,7 +90,7 @@ public class SocioService {
 
         socioRepository.save(socio);
 
-        socio.getUsuario().setEmail(dto.email());
+        socio.getUsuario().setEmail(email);
         usuarioRepository.save(socio.getUsuario());
     }
 

@@ -87,7 +87,7 @@ public class SocioService {
 
 //        El DTO trae los IDs y la entidad asigna las relaciones
         socioNuevo.setUsuario(usuarioRepository.findById(dto.idUsuario())
-                .orElseThrow(() -> new ElementoNoEncontrado("No existe el plan indicado")));
+                .orElseThrow(() -> new ElementoNoEncontrado("No existe el usuario indicado")));
 
         socioNuevo.setPlan(planRepository.findById(dto.idPlan())
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe el plan indicado")));

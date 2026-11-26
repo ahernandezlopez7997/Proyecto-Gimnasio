@@ -13,7 +13,7 @@ CREATE TABLE "socio"
     "dni"        VARCHAR(255) NOT NULL,
     "telefono"   INTEGER      NOT NULL,
     "fecha_alta" TIMESTAMP(0),
-    "matricula"  VARCHAR(255) NOT NULL,
+    "matricula"  VARCHAR(255),
     "estado"     BOOLEAN      NOT NULL,
     "id_usuario" INTEGER      NOT NULL,
     "id_plan"    INTEGER      NOT NULL

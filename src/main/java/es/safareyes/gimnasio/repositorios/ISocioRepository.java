@@ -35,28 +35,28 @@ public interface ISocioRepository extends JpaRepository<Socio, Integer> {
                     FROM Socio s
                     LEFT JOIN s.usuario u
                     LEFT JOIN s.plan p
-                    WHERE (:dni IS NULL OR s.dni = :dni)
-                      AND (:matricula IS NULL OR s.matricula = :matricula)
-                      AND (:estado IS NULL OR s.estado = :estado)
-                      AND (:idPlan IS NULL OR p.id = :idPlan)
-                      AND (:nombreUsuario IS NULL
-                           OR LOWER(u.nombre) LIKE LOWER(CONCAT('%', :nombreUsuario, '%')))
-                      AND (:fechaAltaInicio IS NULL OR s.fechaAlta >= :fechaAltaInicio)
-                      AND (:fechaAltaFin IS NULL OR s.fechaAlta < :fechaAltaFin)
+                    WHERE (CAST(:dni AS String) IS NULL OR s.dni = :dni)
+                      AND (CAST(:matricula AS String) IS NULL OR s.matricula = :matricula)
+                      AND (CAST(:estado AS Boolean) IS NULL OR s.estado = :estado)
+                      AND (CAST(:idPlan AS Integer) IS NULL OR p.id = :idPlan)
+                      AND (CAST(:nombreUsuario AS String) IS NULL
+                           OR LOWER(u.nombre) LIKE LOWER(CONCAT('%', CAST(:nombreUsuario AS String), '%')))
+                      AND (CAST(:fechaAltaInicio AS LocalDateTime) IS NULL OR s.fechaAlta >= :fechaAltaInicio)
+                      AND (CAST(:fechaAltaFin AS LocalDateTime) IS NULL OR s.fechaAlta < :fechaAltaFin)
                     """,
             countQuery = """
                     SELECT COUNT(s)
                     FROM Socio s
                     LEFT JOIN s.usuario u
                     LEFT JOIN s.plan p
-                    WHERE (:dni IS NULL OR s.dni = :dni)
-                      AND (:matricula IS NULL OR s.matricula = :matricula)
-                      AND (:estado IS NULL OR s.estado = :estado)
-                      AND (:idPlan IS NULL OR p.id = :idPlan)
-                      AND (:nombreUsuario IS NULL
-                           OR LOWER(u.nombre) LIKE LOWER(CONCAT('%', :nombreUsuario, '%')))
-                      AND (:fechaAltaInicio IS NULL OR s.fechaAlta >= :fechaAltaInicio)
-                      AND (:fechaAltaFin IS NULL OR s.fechaAlta < :fechaAltaFin)
+                    WHERE (CAST(:dni AS String) IS NULL OR s.dni = :dni)
+                      AND (CAST(:matricula AS String) IS NULL OR s.matricula = :matricula)
+                      AND (CAST(:estado AS Boolean) IS NULL OR s.estado = :estado)
+                      AND (CAST(:idPlan AS Integer) IS NULL OR p.id = :idPlan)
+                      AND (CAST(:nombreUsuario AS String) IS NULL
+                           OR LOWER(u.nombre) LIKE LOWER(CONCAT('%', CAST(:nombreUsuario AS String), '%')))
+                      AND (CAST(:fechaAltaInicio AS LocalDateTime) IS NULL OR s.fechaAlta >= :fechaAltaInicio)
+                      AND (CAST(:fechaAltaFin AS LocalDateTime) IS NULL OR s.fechaAlta < :fechaAltaFin)
                     """
     )
     Page<Socio> filtroSocios(

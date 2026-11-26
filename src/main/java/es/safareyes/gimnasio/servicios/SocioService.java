@@ -20,6 +20,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Locale;
@@ -35,9 +36,33 @@ public class SocioService {
     private SocioMapper socioMapper;
     private CuotaMapper cuotaMapper;
 
-//    Consultamos socio por el dni o matricula (ENDPOINT 2)
-    public Page<SocioResponseDTO> consultarSocio(String dni, String matricula, Pageable pageable) {
-        return socioRepository.filtroSocios(dni, matricula, pageable).map(socioMapper::toDTO);
+//    Consultamos socio por los distintos parametros (ENDPOINT 2)
+    public Page<SocioResponseDTO> consultarSocio(
+            String dni,
+            String matricula,
+            Boolean estado,
+            Integer idPlan,
+            String nombreUsuario,
+            LocalDate fechaAlta,
+            Pageable pageable
+    ) {
+        LocalDateTime fechaAltaInicio = fechaAlta == null ? null : fechaAlta.atStartOfDay();
+        LocalDateTime fechaAltaFin = fechaAlta == null ? null : fechaAlta.plusDays(1).atStartOfDay();
+        String nombreUsuarioNormalizado = nombreUsuario == null || nombreUsuario.isBlank()
+                ? null
+                : nombreUsuario.trim();
+
+        return socioRepository.filtroSocios(
+                        dni,
+                        matricula,
+                        estado,
+                        idPlan,
+                        nombreUsuarioNormalizado,
+                        fechaAltaInicio,
+                        fechaAltaFin,
+                        pageable
+                )
+                .map(socioMapper::toDTO);
     }
 
 //    Ficha del socio (ENDPOINT 3)

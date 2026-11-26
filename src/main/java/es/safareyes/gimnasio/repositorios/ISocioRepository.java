@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
@@ -27,23 +28,45 @@ public interface ISocioRepository extends JpaRepository<Socio, Integer> {
     //    Lo escribo como UsuarioNombre porque es una relacion de la tabla ya que el nombre esta en usuario y no en socio
     List<Socio> findByUsuarioNombreContaining(String usuarioNombre);
 
-    //    Consulta para buscar socios por DNI y Matricula (RF - 02)
+    //    Listado paginado de socios con filtros opcionales (RF - 02)
     @Query(
             value = """
-                    SELECT s.* FROM socio s
+                    SELECT s
+                    FROM Socio s
+                    LEFT JOIN s.usuario u
+                    LEFT JOIN s.plan p
                     WHERE (:dni IS NULL OR s.dni = :dni)
                       AND (:matricula IS NULL OR s.matricula = :matricula)
+                      AND (:estado IS NULL OR s.estado = :estado)
+                      AND (:idPlan IS NULL OR p.id = :idPlan)
+                      AND (:nombreUsuario IS NULL
+                           OR LOWER(u.nombre) LIKE LOWER(CONCAT('%', :nombreUsuario, '%')))
+                      AND (:fechaAltaInicio IS NULL OR s.fechaAlta >= :fechaAltaInicio)
+                      AND (:fechaAltaFin IS NULL OR s.fechaAlta < :fechaAltaFin)
                     """,
             countQuery = """
-                    SELECT COUNT(*) FROM socio s
+                    SELECT COUNT(s)
+                    FROM Socio s
+                    LEFT JOIN s.usuario u
+                    LEFT JOIN s.plan p
                     WHERE (:dni IS NULL OR s.dni = :dni)
                       AND (:matricula IS NULL OR s.matricula = :matricula)
-                    """,
-            nativeQuery = true
+                      AND (:estado IS NULL OR s.estado = :estado)
+                      AND (:idPlan IS NULL OR p.id = :idPlan)
+                      AND (:nombreUsuario IS NULL
+                           OR LOWER(u.nombre) LIKE LOWER(CONCAT('%', :nombreUsuario, '%')))
+                      AND (:fechaAltaInicio IS NULL OR s.fechaAlta >= :fechaAltaInicio)
+                      AND (:fechaAltaFin IS NULL OR s.fechaAlta < :fechaAltaFin)
+                    """
     )
     Page<Socio> filtroSocios(
             @Param("dni") String dni,
             @Param("matricula") String matricula,
+            @Param("estado") Boolean estado,
+            @Param("idPlan") Integer idPlan,
+            @Param("nombreUsuario") String nombreUsuario,
+            @Param("fechaAltaInicio") LocalDateTime fechaAltaInicio,
+            @Param("fechaAltaFin") LocalDateTime fechaAltaFin,
             Pageable pageable
     );
 

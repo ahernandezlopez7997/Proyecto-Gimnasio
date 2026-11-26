@@ -11,8 +11,10 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -31,10 +33,17 @@ public class SocioController {
 
     //    Listado con filtros (ENDPOINT 2)
     @GetMapping("/filtro")
-    public Page<SocioResponseDTO> consultarSocio(@RequestParam(required = false) String dni,
-                                                 @RequestParam(required = false) String matricula,
-                                                 @PageableDefault(size = 10)Pageable pageable) {
-        return service.consultarSocio(dni, matricula, pageable);
+    public Page<SocioResponseDTO> consultarSocio(
+            @RequestParam(required = false) String dni,
+            @RequestParam(required = false) String matricula,
+            @RequestParam(required = false) Boolean estado,
+            @RequestParam(required = false) Integer idPlan,
+            @RequestParam(required = false) String nombreUsuario,
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaAlta,
+            @PageableDefault(size = 10) Pageable pageable
+    ) {
+        return service.consultarSocio(dni, matricula, estado, idPlan, nombreUsuario, fechaAlta, pageable);
     }
 
     //    Ficha del socio con su plan (ENDPOINT 3)

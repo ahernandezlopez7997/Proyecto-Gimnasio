@@ -31,9 +31,10 @@ public class SocioController {
 
     //    Listado con filtros (ENDPOINT 2)
     @GetMapping("/filtro")
-    public List<SocioResponseDTO> consultarSocio(@RequestParam(required = false) String dni,
-                                                 @RequestParam(required = false) String matricula) {
-        return service.consultarSocio(dni, matricula);
+    public Page<SocioResponseDTO> consultarSocio(@RequestParam(required = false) String dni,
+                                                 @RequestParam(required = false) String matricula,
+                                                 @PageableDefault(size = 10)Pageable pageable) {
+        return service.consultarSocio(dni, matricula, pageable);
     }
 
     //    Ficha del socio con su plan (ENDPOINT 3)

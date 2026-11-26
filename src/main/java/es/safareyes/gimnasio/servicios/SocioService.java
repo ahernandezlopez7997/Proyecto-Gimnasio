@@ -36,8 +36,8 @@ public class SocioService {
     private CuotaMapper cuotaMapper;
 
 //    Consultamos socio por el dni o matricula (ENDPOINT 2)
-    public List<SocioResponseDTO> consultarSocio(String dni, String matricula) {
-        return socioMapper.toDTO(socioRepository.filtroSocios(dni, matricula));
+    public Page<SocioResponseDTO> consultarSocio(String dni, String matricula, Pageable pageable) {
+        return socioRepository.filtroSocios(dni, matricula, pageable).map(socioMapper::toDTO);
     }
 
 //    Ficha del socio (ENDPOINT 3)

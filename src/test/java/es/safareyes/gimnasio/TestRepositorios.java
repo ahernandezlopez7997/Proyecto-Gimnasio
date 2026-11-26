@@ -71,7 +71,7 @@ public class TestRepositorios {
     @Test
     void ListadoDeSocios() {
 
-        List<Socio> listaSocios = socioRepository.filtroSocios("23456789B", "0002BBB");
+        Page<Socio> listaSocios = socioRepository.filtroSocios("23456789B", "0002BBB", PageRequest.of(0, 10));
     }
 
     //    CONSULTA ENDPOINT 3

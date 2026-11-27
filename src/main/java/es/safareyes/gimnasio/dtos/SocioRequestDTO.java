@@ -1,6 +1,7 @@
 package es.safareyes.gimnasio.dtos;
 
 import es.safareyes.gimnasio.validaciones.DniValido;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
 public record SocioRequestDTO(
@@ -20,7 +21,8 @@ public record SocioRequestDTO(
         Boolean estado,
 
         @NotNull
-        Integer idUsuario,
+        @Valid
+        UsuarioRequestDTO usuario,
 
         @NotNull
         Integer idPlan

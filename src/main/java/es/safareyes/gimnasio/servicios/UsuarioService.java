@@ -28,28 +28,46 @@ public class UsuarioService implements UserDetailsService {
     private PasswordEncoder passwordEncoder;
     private JWTService jwtService;
 
+
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return repository.findByEmailIgnoreCase(username).orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado"));
+        return repository.findByEmailIgnoreCase(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado"));
     }
 
-    public void guardarUsuario(UsuarioRequestDTO dto){
+    // Registro usado para crear cuentas administrativas.
+    public void guardarUsuario(UsuarioRequestDTO dto) {
+        // Prohibimos socios y roles nulos.
+        if (dto.rol() != Rol.ADMIN && dto.rol() != Rol.RECEPCION) {
+            throw new RNException("El rol debe ser ADMIN o RECEPCION");
+        }
 
+        // Llamamos al otro metodo usando el rol validado del DTO.
+        crearUsuario(dto, dto.rol());
+    }
+
+    // También se usa este metodo en SocioService para crear usuarios SOCIO.
+    public Usuario crearUsuario(UsuarioRequestDTO dto, Rol rol) {
+
+        // No guardamos la cuenta si la contraseña y su confirmación son distintas.
         if (!dto.password().equals(dto.confirmPassword())){
             throw new RNException("Las contraseñas no coinciden");
         }
 
-//        Comprobamos los email con el mismo formato
+        // Normalizamos el correo para almacenar una representación consistente.
         String email = dto.email().trim().toLowerCase(Locale.ROOT);
+
+        // El correo debe ser único entre todos los usuarios.
         if (repository.existsByEmailIgnoreCase(email)){
             throw new ElementoDuplicado("El email ya está en uso");
         }
 
         Usuario usuario = mapper.toEntity(dto);
         usuario.setEmail(email);
-        usuario.setRol(Rol.SOCIO);
+        usuario.setRol(rol);
         usuario.setPassword(passwordEncoder.encode(dto.password()));
-        repository.save(usuario);
+
+        return repository.save(usuario);
     }
 
     public UsuarioResponseDTO login (UsuarioLoginDTO dto) {

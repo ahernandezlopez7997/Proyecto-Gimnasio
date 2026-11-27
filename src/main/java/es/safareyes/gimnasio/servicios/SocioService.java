@@ -8,6 +8,7 @@ import es.safareyes.gimnasio.dtos.SocioResponseDTO;
 import es.safareyes.gimnasio.dtos.SocioUpdateRequestDTO;
 import es.safareyes.gimnasio.excepciones.ElementoDuplicado;
 import es.safareyes.gimnasio.excepciones.ElementoNoEncontrado;
+import es.safareyes.gimnasio.modelos.Rol;
 import es.safareyes.gimnasio.modelos.Socio;
 import es.safareyes.gimnasio.modelos.Usuario;
 import es.safareyes.gimnasio.repositorios.ICuotaRepository;
@@ -35,6 +36,7 @@ public class SocioService {
     private IPlanRepository planRepository;
     private SocioMapper socioMapper;
     private CuotaMapper cuotaMapper;
+    private UsuarioService usuarioService;
 
 //    Consultamos socio por los distintos parametros (ENDPOINT 2)
     public Page<SocioResponseDTO> consultarSocio(
@@ -72,6 +74,7 @@ public class SocioService {
     }
 
 //    Dar de alta un socio (ENDPOINT 1)
+    @Transactional
     public void altaSocio(SocioRequestDTO dto) {
 
 //        Comprobamos que no existe un socio con ese DNI
@@ -86,11 +89,10 @@ public class SocioService {
         socioNuevo.setFechaAlta(LocalDateTime.now());
 
 //        El DTO trae los IDs y la entidad asigna las relaciones
-        socioNuevo.setUsuario(usuarioRepository.findById(dto.idUsuario())
-                .orElseThrow(() -> new ElementoNoEncontrado("No existe el usuario indicado")));
-
         socioNuevo.setPlan(planRepository.findById(dto.idPlan())
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe el plan indicado")));
+        Usuario usuario = usuarioService.crearUsuario(dto.usuario(), Rol.SOCIO);
+        socioNuevo.setUsuario(usuario);
 
 //        Se guarda y se convierte la entidad a DTO response.
         socioRepository.save(socioNuevo);
@@ -103,8 +105,9 @@ public class SocioService {
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe el socio indicado"));
 
         String email = dto.email().trim().toLowerCase(Locale.ROOT);
+        String emailActual = socio.getUsuario().getEmail().trim();
 
-        if (usuarioRepository.existsByEmailIgnoreCaseAndIdNot(email, socio.getUsuario().getId())){
+        if (!email.equalsIgnoreCase(emailActual) && usuarioRepository.existsByEmailIgnoreCaseAndIdNot(email, socio.getUsuario().getId())){
             throw new ElementoDuplicado("Ya existe un usuario con ese email");
         }
 

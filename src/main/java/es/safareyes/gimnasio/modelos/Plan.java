@@ -21,6 +21,7 @@ public class Plan {
     @Column(name = "nombre")
     private String nombre;
 
+//    Esta columna
     @Column(name = "tipo")
     private Integer tipo;
 

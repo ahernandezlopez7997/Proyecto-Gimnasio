@@ -17,18 +17,18 @@ public interface ICuotaRepository extends JpaRepository<Cuota, Integer> {
 
 //    Historial de cuotas de un socio
     @Query(value = """
-        select c
-        from Cuota c
-        join fetch c.plan
-        join fetch c.socio s
-        left join fetch s.usuario
-        where s.id = :idSocio
-        order by c.fecha desc
+        SELECT c
+        FROM Cuota c
+        JOIN FETCH c.plan
+        JOIN FETCH c.socio s
+        LEFT JOIN FETCH s.usuario
+        WHERE s.id = :idSocio
+        ORDER BY c.fecha DESC
         """,
             countQuery = """
-        select count(c)
-        from Cuota c
-        where c.socio.id = :idSocio
+        SELECT COUNT(c)
+        FROM Cuota c
+        WHERE c.socio.id = :idSocio
         """)
     Page<Cuota> historialCuotasSocio(
             @Param("idSocio") Integer idSocio,
@@ -37,29 +37,29 @@ public interface ICuotaRepository extends JpaRepository<Cuota, Integer> {
 
 //    Socios morosos de un mes (ENDPOINT 10)
     @Query(value = """
-    select c
-    from Cuota c
-    join fetch c.plan
-    join fetch c.socio
-    left join fetch c.socio.usuario
-    where c.estado = false
-      and extract(month from c.fecha) = :mes
-      and extract(year from c.fecha) = :anio
-    order by c.fecha desc
+    SELECT c
+    FROM Cuota c
+    JOIN FETCH c.plan
+    JOIN FETCH c.socio
+    LEFT JOIN FETCH c.socio.usuario
+    WHERE c.estado = FALSE
+      AND EXTRACT(MONTH FROM c.fecha) = :mes
+      AND EXTRACT(YEAR FROM c.fecha) = :anio
+    ORDER BY c.fecha DESC
     """)
     List<Cuota> sociosPorPagar(@Param("mes")Integer mes,
                               @Param("anio")Integer anio);
 
 //    Informe de ingresos (ENDPOINT 16)
     @Query("""
-    SELECT new es.safareyes.gimnasio.dtos.IngresosMensualesDTO(
+    SELECT NEW es.safareyes.gimnasio.dtos.IngresosMensualesDTO(
            MONTH(c.fechaPago),
            c.plan.nombre,
            ROUND(SUM(c.precio), 2)
     )
     FROM Cuota c
     WHERE YEAR(c.fechaPago) = :anio
-      AND c.estado = true
+      AND c.estado = TRUE
     GROUP BY MONTH(c.fechaPago), c.plan.nombre
     ORDER BY MONTH(c.fechaPago), c.plan.nombre
     """)

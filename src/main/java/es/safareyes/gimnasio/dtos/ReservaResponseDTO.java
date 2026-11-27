@@ -1,4 +1,11 @@
 package es.safareyes.gimnasio.dtos;
 
-public record ReservaResponseDTO() {
+import java.time.LocalDateTime;
+
+public record ReservaResponseDTO(
+        Integer id,
+        Integer idSocio,
+        Integer idActividad,
+        LocalDateTime fechaReserva
+) {
 }

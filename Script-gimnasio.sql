@@ -90,7 +90,7 @@ CREATE TABLE "usuario"
     "id"        SERIAL                             NOT NULL,
     "nombre"    VARCHAR(255)                       NOT NULL,
     "apellidos" VARCHAR(255)                       NOT NULL,
-    "username"  VARCHAR(255)                       NOT NULL,
+    "username"  VARCHAR(255),
     "email"     VARCHAR(255)                       NOT NULL,
     "password"  VARCHAR(255)                       NOT NULL,
     "rol"       VARCHAR(255) CHECK

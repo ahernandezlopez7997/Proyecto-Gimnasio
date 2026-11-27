@@ -40,7 +40,7 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/usuarios").permitAll()
-                        .requestMatchers("/actividades").authenticated()
+                        .requestMatchers("/actividades").permitAll()
                         .anyRequest().permitAll()) //authenticated o permitAll
                 .build();
     }

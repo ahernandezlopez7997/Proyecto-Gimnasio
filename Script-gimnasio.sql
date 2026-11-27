@@ -325,12 +325,7 @@ VALUES
     ('2026-11-21 10:00:00', '2026-11-21 11:45:00', 'PERMITIDO', 7),
     -- Hoy, ya salieron
     ('2026-11-25 07:30:00', '2026-11-25 08:45:00', 'PERMITIDO', 3),
-    ('2026-11-25 12:30:00', '2026-11-25 13:45:00', 'PERMITIDO', 6),
-    -- Hoy, dentro ahora mismo (sin salida)
-    ('2026-11-25 17:30:00', null, 'PERMITIDO', 1),
-    ('2026-11-25 17:45:00', null, 'PERMITIDO', 2),
-    ('2026-11-25 18:05:00', null, 'PERMITIDO', 7),
-    ('2026-11-25 18:10:00', null, 'PERMITIDO', 8);
+    ('2026-11-25 12:30:00', '2026-11-25 13:45:00', 'PERMITIDO', 6);
 
 -- 6. Reserva (Depende de Socio y Actividad)
 -- Solo socios Premium, activos y al corriente de pago (1, 3, 6, 7, 9). Máximo 3 reservas futuras por socio,

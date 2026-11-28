@@ -54,7 +54,7 @@ public class UsuarioService implements UserDetailsService {
             throw new RNException("Las contraseñas no coinciden");
         }
 
-        // Normalizamos el correo para almacenar una representación consistente.
+        // Ponemos los correos en minusculas para guardar todos asi
         String email = dto.email().trim().toLowerCase(Locale.ROOT);
 
         // El correo debe ser único entre todos los usuarios.

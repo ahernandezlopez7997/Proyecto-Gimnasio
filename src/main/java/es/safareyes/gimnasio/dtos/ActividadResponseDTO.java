@@ -8,7 +8,7 @@ public record ActividadResponseDTO(
         LocalDateTime fechaHora,
         Integer sala,
         Integer plazas,
-        Long reservas,
-        Long plazasLibres
+        Integer reservas,
+        Integer plazasLibres
 ) {
 }

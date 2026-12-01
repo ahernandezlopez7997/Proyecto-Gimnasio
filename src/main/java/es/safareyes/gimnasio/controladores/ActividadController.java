@@ -7,6 +7,7 @@ import es.safareyes.gimnasio.servicios.ActividadService;
 import es.safareyes.gimnasio.servicios.ReservaService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -26,6 +27,7 @@ public class ActividadController {
     }
 
     @PostMapping("/{id}/reservas")
+    @PreAuthorize("@socioService.esPropio(#p1.idSocio(), authentication)")
     public ReservaResponseDTO reservar(@PathVariable Integer id,
                                        @Valid @RequestBody ReservaRequestDTO dto){
         return reservaService.reservar(id, dto);

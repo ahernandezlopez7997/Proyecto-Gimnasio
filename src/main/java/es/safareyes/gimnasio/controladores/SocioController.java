@@ -12,6 +12,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -48,6 +49,7 @@ public class SocioController {
 
     //    Ficha del socio con su plan (ENDPOINT 3)
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'RECEPCION') or (hasRole('SOCIO') and @socioService.esPropio(#p0, authentication))")
     public SocioResponseDTO fichaSocio(@PathVariable Integer id) {
         return service.fichaSocio(id);
     }
@@ -75,6 +77,7 @@ public class SocioController {
 
 //    Metodo sin acabar para listado de historial paginado de cuotas
     @GetMapping("/{id}/cuotas") // Poner entreparentesis los adicionales de la API, por ejemplo: /listaCuotas
+    @PreAuthorize("hasAnyRole('ADMIN', 'RECEPCION') or (hasRole('SOCIO') and @socioService.esPropio(#p0, authentication))")
     public Page<CuotaResponseDTO> consultarCuotas(
             @PathVariable Integer id, @PageableDefault(size = 10) Pageable pageable) {
         return service.consultarCuotas(id, pageable);

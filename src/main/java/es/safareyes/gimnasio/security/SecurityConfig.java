@@ -13,6 +13,10 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 
 @Configuration
 @EnableWebSecurity
@@ -32,16 +36,39 @@ public class SecurityConfig {
         return new ProviderManager(proveedor);
     }
 
-//    Hay que mapear la seguridad de todos los endpoints cuando esten todos hechos
     @Bean
-    SecurityFilterChain cadenaApi(HttpSecurity http) throws Exception {
+    SecurityFilterChain cadenaApi(HttpSecurity http,
+                                  JWTService jwtService,
+                                  UsuarioService usuarioService) throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+                .httpBasic(basic -> basic.disable())
+                .formLogin(form -> form.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/usuarios").permitAll()
-                        .requestMatchers("/actividades").permitAll()
-                        .anyRequest().permitAll()) //authenticated o permitAll
+                        .requestMatchers(HttpMethod.POST, "/usuarios/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/usuarios/registro").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/planes").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/actividades").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/socios").hasAnyRole("ADMIN", "RECEPCION")
+                        .requestMatchers(HttpMethod.GET, "/socios/filtro").hasAnyRole("ADMIN", "RECEPCION")
+                        .requestMatchers(HttpMethod.GET, "/socios/{id}", "/socios/{id}/cuotas")
+                        .hasAnyRole("ADMIN", "RECEPCION", "SOCIO")
+                        .requestMatchers(HttpMethod.PUT, "/socios/{id}").hasAnyRole("ADMIN", "RECEPCION")
+                        .requestMatchers(HttpMethod.PATCH, "/socios/{id}/estado").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/cuotas/generar").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/cuotas/pagar").hasAnyRole("ADMIN", "RECEPCION")
+                        .requestMatchers(HttpMethod.GET, "/cuotas/pendientes").hasAnyRole("ADMIN", "RECEPCION")
+                        .requestMatchers(HttpMethod.GET, "/cuotas/informes/ingresos").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/accesos/entrada", "/accesos/salida")
+                        .hasAnyRole("ADMIN", "RECEPCION")
+                        .requestMatchers(HttpMethod.GET, "/accesos/aforo").hasAnyRole("ADMIN", "RECEPCION")
+                        .requestMatchers(HttpMethod.POST, "/actividades/*/reservas").hasRole("SOCIO")
+                        )
+                .addFilterBefore(new JWTFilter(jwtService, usuarioService),
+                        UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 

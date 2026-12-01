@@ -18,6 +18,7 @@ import es.safareyes.gimnasio.repositorios.IUsuarioRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -148,6 +149,15 @@ public class SocioService {
         }
         return cuotaRepository.historialCuotasSocio(id, pageable)
                 .map(cuotaMapper::toDTO);
+    }
+
+    public Boolean esPropio(Integer idSocio, Authentication authentication) {
+        if (authentication == null || !(authentication.getPrincipal() instanceof Usuario usuario)) {
+            return false;
+        }
+        return socioRepository.findById(idSocio)
+                .map(socio -> socio.getUsuario().getId().equals(usuario.getId()))
+                .orElse(false);
     }
 
 }

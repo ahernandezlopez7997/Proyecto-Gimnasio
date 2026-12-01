@@ -49,6 +49,7 @@ public class SocioController {
 
     //    Ficha del socio con su plan (ENDPOINT 3)
     @GetMapping("/{id}")
+//    el #p hace referencia al parametro, por ejemplo #p0 aqui hace referencia al Integer id
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPCION') or (hasRole('SOCIO') and @socioService.esPropio(#p0, authentication))")
     public SocioResponseDTO fichaSocio(@PathVariable Integer id) {
         return service.fichaSocio(id);
@@ -76,7 +77,7 @@ public class SocioController {
 
 
 //    Metodo sin acabar para listado de historial paginado de cuotas
-    @GetMapping("/{id}/cuotas") // Poner entreparentesis los adicionales de la API, por ejemplo: /listaCuotas
+    @GetMapping("/{id}/cuotas")
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPCION') or (hasRole('SOCIO') and @socioService.esPropio(#p0, authentication))")
     public Page<CuotaResponseDTO> consultarCuotas(
             @PathVariable Integer id, @PageableDefault(size = 10) Pageable pageable) {

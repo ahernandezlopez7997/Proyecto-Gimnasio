@@ -16,7 +16,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -39,12 +38,12 @@ public class SocioController {
             @RequestParam(required = false) String matricula,
             @RequestParam(required = false) Boolean estado,
             @RequestParam(required = false) Integer idPlan,
-            @RequestParam(required = false) String nombreUsuario,
+            @RequestParam(required = false) String nombre,
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaAlta,
             @PageableDefault(size = 10) Pageable pageable
     ) {
-        return service.consultarSocio(dni, matricula, estado, idPlan, nombreUsuario, fechaAlta, pageable);
+        return service.consultarSocio(dni, matricula, estado, idPlan, nombre, fechaAlta, pageable);
     }
 
     //    Ficha del socio con su plan (ENDPOINT 3)

@@ -45,15 +45,15 @@ public class SocioService {
             String matricula,
             Boolean estado,
             Integer idPlan,
-            String nombreUsuario,
+            String nombre,
             LocalDate fechaAlta,
             Pageable pageable
     ) {
         LocalDateTime fechaAltaInicio = fechaAlta == null ? null : fechaAlta.atStartOfDay();
         LocalDateTime fechaAltaFin = fechaAlta == null ? null : fechaAlta.plusDays(1).atStartOfDay();
-        String nombreUsuarioNormalizado = nombreUsuario == null || nombreUsuario.isBlank()
+        String nombreUsuarioNormalizado = nombre == null || nombre.isBlank()
                 ? null
-                : nombreUsuario.trim();
+                : nombre.trim();
 
         return socioRepository.filtroSocios(
                         dni,

@@ -74,6 +74,10 @@ public class SocioService {
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe el socio indicado")));
     }
 
+    public SocioResponseDTO fichaPropia(Integer usuarioId) {
+        return socioMapper.toDTO(buscarSocioPropio(usuarioId));
+    }
+
 //    Dar de alta un socio (ENDPOINT 1)
     @Transactional
     public void altaSocio(SocioRequestDTO dto) {
@@ -130,6 +134,7 @@ public class SocioService {
 //        socioRepository.findById(id)
 //                .orElseThrow(() -> new ElementoNoEncontrado("No existe el socio indicado"));
 //
+
 ////        Reglas de negocio para borrado si existen
 
 //    Metodo de borrado logico (ENDPOINT 5)
@@ -149,6 +154,17 @@ public class SocioService {
         }
         return cuotaRepository.historialCuotasSocio(id, pageable)
                 .map(cuotaMapper::toDTO);
+    }
+
+    public Page<CuotaResponseDTO> consultarCuotasPropias(Integer usuarioId, Pageable pageable) {
+        Socio socio = buscarSocioPropio(usuarioId);
+        return cuotaRepository.historialCuotasSocio(socio.getId(), pageable)
+                .map(cuotaMapper::toDTO);
+    }
+
+    private Socio buscarSocioPropio(Integer usuarioId) {
+        return socioRepository.findByUsuario_Id(usuarioId)
+                .orElseThrow(() -> new ElementoNoEncontrado("No existe un socio asociado al usuario autenticado"));
     }
 
     public Boolean esPropio(Integer idSocio, Authentication authentication) {

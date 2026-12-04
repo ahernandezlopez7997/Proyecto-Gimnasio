@@ -11,9 +11,12 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface ISocioRepository extends JpaRepository<Socio, Integer> {
+
+    Optional<Socio> findByUsuario_Id(Integer usuarioId);
 
 //    Los Optional sirven para manejar casos en los que el resultado de una consulta puede ser nulo
 //    Cuando vas al servicio debes controlarlo con el .OrElseThrow

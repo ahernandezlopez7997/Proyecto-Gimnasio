@@ -2,9 +2,12 @@ package es.safareyes.gimnasio.controladores;
 
 import es.safareyes.gimnasio.dtos.CuotaResponseDTO;
 import es.safareyes.gimnasio.dtos.EstadoSocioRequestDTO;
+import es.safareyes.gimnasio.dtos.ReservaResponseDTO;
 import es.safareyes.gimnasio.dtos.SocioRequestDTO;
 import es.safareyes.gimnasio.dtos.SocioResponseDTO;
 import es.safareyes.gimnasio.dtos.SocioUpdateRequestDTO;
+import es.safareyes.gimnasio.modelos.Usuario;
+import es.safareyes.gimnasio.servicios.ReservaService;
 import es.safareyes.gimnasio.servicios.SocioService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -13,6 +16,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -24,6 +28,24 @@ import java.util.Map;
 public class SocioController {
 
     private SocioService service;
+    private ReservaService reservaService;
+
+    @GetMapping("/me")
+    public SocioResponseDTO fichaPropia(@AuthenticationPrincipal Usuario usuario) {
+        return service.fichaPropia(usuario.getId());
+    }
+
+    @GetMapping("/me/cuotas")
+    public Page<CuotaResponseDTO> consultarCuotasPropias(
+            @AuthenticationPrincipal Usuario usuario, @PageableDefault(size = 10) Pageable pageable) {
+        return service.consultarCuotasPropias(usuario.getId(), pageable);
+    }
+
+    @GetMapping("/me/reservas")
+    public Page<ReservaResponseDTO> consultarReservasPropias(
+            @AuthenticationPrincipal Usuario usuario, @PageableDefault(size = 10) Pageable pageable) {
+        return reservaService.consultarReservasPropias(usuario.getId(), pageable);
+    }
 
     //    Dar de alta a un socio (ENDPOINT 1)
     @PostMapping

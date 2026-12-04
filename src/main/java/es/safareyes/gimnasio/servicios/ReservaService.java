@@ -1,7 +1,6 @@
 package es.safareyes.gimnasio.servicios;
 
 import es.safareyes.gimnasio.conversores.ReservaMapper;
-import es.safareyes.gimnasio.dtos.ReservaRequestDTO;
 import es.safareyes.gimnasio.dtos.ReservaResponseDTO;
 import es.safareyes.gimnasio.excepciones.ElementoNoEncontrado;
 import es.safareyes.gimnasio.excepciones.RNException;
@@ -13,6 +12,8 @@ import es.safareyes.gimnasio.repositorios.ICuotaRepository;
 import es.safareyes.gimnasio.repositorios.IReservaRepository;
 import es.safareyes.gimnasio.repositorios.ISocioRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,11 +30,11 @@ public class ReservaService {
     private ReservaMapper mapper;
 
     @Transactional
-    public ReservaResponseDTO reservar(Integer idActividad, ReservaRequestDTO dto){
+    public ReservaResponseDTO reservar(Integer idActividad, Integer usuarioId){
 
-//        Comprobamos que existe el socio y la actividad
-        Socio socio = socioRepository.findById(dto.idSocio())
-                .orElseThrow(() -> new ElementoNoEncontrado("Socio no encontrado"));
+//        Comprobamos que existe el socio asociado al usuario y la actividad
+        Socio socio = socioRepository.findByUsuario_Id(usuarioId)
+                .orElseThrow(() -> new ElementoNoEncontrado("No existe un socio asociado al usuario autenticado"));
 
         Actividad actividad = actividadRepository.findById(idActividad)
                 .orElseThrow(() -> new ElementoNoEncontrado("Actividad no encontrada"));
@@ -79,5 +80,12 @@ public class ReservaService {
         Reserva reservaGuardada = repository.save(reserva);
 
         return mapper.toDTO(reservaGuardada);
+    }
+
+    public Page<ReservaResponseDTO> consultarReservasPropias(Integer usuarioId, Pageable pageable) {
+        Socio socio = socioRepository.findByUsuario_Id(usuarioId)
+                .orElseThrow(() -> new ElementoNoEncontrado("No existe un socio asociado al usuario autenticado"));
+        return repository.findAllBySocio_Id(socio.getId(), pageable)
+                .map(mapper::toDTO);
     }
 }

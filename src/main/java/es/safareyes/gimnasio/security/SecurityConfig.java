@@ -1,6 +1,8 @@
 package es.safareyes.gimnasio.security;
 
 import es.safareyes.gimnasio.servicios.UsuarioService;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -15,8 +17,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatus;
 
 @Configuration
 @EnableWebSecurity
@@ -52,6 +52,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/usuarios/registro").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/planes").permitAll()
                         .requestMatchers(HttpMethod.GET, "/actividades").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/socios/me", "/socios/me/cuotas", "/socios/me/reservas")
+                        .hasRole("SOCIO")
                         .requestMatchers(HttpMethod.POST, "/socios").hasAnyRole("ADMIN", "RECEPCION")
                         .requestMatchers(HttpMethod.GET, "/socios/filtro").hasAnyRole("ADMIN", "RECEPCION")
                         .requestMatchers(HttpMethod.GET, "/socios/{id}", "/socios/{id}/cuotas")

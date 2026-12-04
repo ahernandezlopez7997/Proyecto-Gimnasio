@@ -159,7 +159,7 @@ VALUES ('Carlos', 'Ruiz Aguilar', 'CarlosRuiz', 'carlos.ruiz@fitzone.com', 'pass
        ('Álvaro', 'Ortiz Vidal', 'AlvaroOV', 'alvaro.ortiz@email.com', 'pass1234', 'SOCIO'),            -- 11 -> socio 8
        ('Inés', 'Jiménez Cruz', 'InesJC', 'ines.jimenez@email.com', 'pass1234', 'SOCIO'),               -- 12 -> socio 9
        ('Iván', 'Campos León', 'IvanCL', 'ivan.campos@email.com', 'pass1234', 'SOCIO'),                 -- 13 -> socio 10
-        ('Alberto', 'Hernández López', 'AlbertoHL', 'alberto.admin@fitzone.es', '{bcrypt}$2a$10$zPKm2/EGyvU/bx7Rux4uleMgqPDNP2pyWcD/Fg6owrkqFVK72RmOa', 'ADMIN');
+       ('Alberto', 'Hernández López', 'AlbertoHL', 'alberto.admin@fitzone.es', '{bcrypt}$2a$10$zPKm2/EGyvU/bx7Rux4uleMgqPDNP2pyWcD/Fg6owrkqFVK72RmOa', 'ADMIN');
 
 -- Solo hay dos planes: Basico (sala de musculacion) y Premium (musculacion + clases dirigidas)
 INSERT INTO "plan" ("tipo", "precio_mensual", "nombre")

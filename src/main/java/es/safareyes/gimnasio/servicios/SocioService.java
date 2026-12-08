@@ -51,12 +51,15 @@ public class SocioService {
     ) {
         LocalDateTime fechaAltaInicio = fechaAlta == null ? null : fechaAlta.atStartOfDay();
         LocalDateTime fechaAltaFin = fechaAlta == null ? null : fechaAlta.plusDays(1).atStartOfDay();
+        String dniNormalizado = dni == null || dni.isBlank()
+                ? null
+                : dni.trim().toUpperCase(Locale.ROOT);
         String nombreUsuarioNormalizado = nombre == null || nombre.isBlank()
                 ? null
                 : nombre.trim();
 
         return socioRepository.filtroSocios(
-                        dni,
+                        dniNormalizado,
                         matricula,
                         estado,
                         idPlan,
@@ -81,15 +84,17 @@ public class SocioService {
 //    Dar de alta un socio (ENDPOINT 1)
     @Transactional
     public void altaSocio(SocioRequestDTO dto) {
+        String dniNormalizado = dto.dni().trim().toUpperCase(Locale.ROOT);
 
-//        Comprobamos que no existe un socio con ese DNI
-        List<Socio> socios = socioRepository.findByDni(dto.dni());
+//        Comprobamos que no existe un socio con ese DNI, ignorando mayúsculas y minúsculas
+        List<Socio> socios = socioRepository.findByDniIgnoreCase(dniNormalizado);
         if (!socios.isEmpty()){
             throw new ElementoDuplicado("Ya existe un socio con ese DNI");
         }
 
 //        Copiamos datos del DTO a la entidad
         Socio socioNuevo = socioMapper.toEntity(dto);
+        socioNuevo.setDni(dniNormalizado);
 //        La fecha se inicializa con la fecha actual
         socioNuevo.setFechaAlta(LocalDateTime.now());
 

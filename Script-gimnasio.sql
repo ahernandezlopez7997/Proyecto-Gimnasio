@@ -24,6 +24,7 @@ ALTER TABLE
 ALTER TABLE
     "socio"
     ADD CONSTRAINT "socio_dni_unique" UNIQUE ("dni");
+CREATE UNIQUE INDEX "socio_dni_case_insensitive_unique" ON "socio" (UPPER("dni"));
 ALTER TABLE
     "socio"
     ADD CONSTRAINT "socio_matricula_unique" UNIQUE ("matricula");
@@ -159,7 +160,10 @@ VALUES ('Carlos', 'Ruiz Aguilar', 'CarlosRuiz', 'carlos.ruiz@fitzone.com', 'pass
        ('Álvaro', 'Ortiz Vidal', 'AlvaroOV', 'alvaro.ortiz@email.com', 'pass1234', 'SOCIO'),            -- 11 -> socio 8
        ('Inés', 'Jiménez Cruz', 'InesJC', 'ines.jimenez@email.com', 'pass1234', 'SOCIO'),               -- 12 -> socio 9
        ('Iván', 'Campos León', 'IvanCL', 'ivan.campos@email.com', 'pass1234', 'SOCIO'),                 -- 13 -> socio 10
-       ('Alberto', 'Hernández López', 'AlbertoHL', 'alberto.admin@fitzone.es', '{bcrypt}$2a$10$zPKm2/EGyvU/bx7Rux4uleMgqPDNP2pyWcD/Fg6owrkqFVK72RmOa', 'ADMIN');
+       ('Alberto', 'Hernández López', 'AlbertoHL', 'alberto.admin@fitzone.es', '{bcrypt}$2a$10$zPKm2/EGyvU/bx7Rux4uleMgqPDNP2pyWcD/Fg6owrkqFVK72RmOa', 'ADMIN'),
+       ('Socio', 'vip', 'sociovip', 'socio.vip@fitzone.es', '{bcrypt}$2a$10$C4YnIf5HDUE6a8HEuIAL6OJfb1/G1kYKfDk7f6EF2tNxUfxnxnQAy', 'SOCIO'),
+       ('Socio', 'De Prueba', 'testname', 'socio.prueba@example.com', '{bcrypt}$2a$10$HplwidFO7jwMjtqU34Yon.9Hcuu8lPXUZH5kHhDzDHbratuGjDnJ2', 'SOCIO'),
+       ('Ana', 'García López', 'recepcionv1', 'recepcionv1@fitzone.es', '{bcrypt}$2a$10$epHrCWII7kL50wdmhHqqB.doxEz0Gpmg2ksPc7mPczVTCY/ULnul2', 'RECEPCION');
 
 -- Solo hay dos planes: Basico (sala de musculacion) y Premium (musculacion + clases dirigidas)
 INSERT INTO "plan" ("tipo", "precio_mensual", "nombre")
@@ -191,10 +195,12 @@ VALUES ('12345678Z', 600111222, '2026-01-10 09:00:00', '1234BCD', true, 4, 2),  
        ('78901234X', 600777888, '2026-04-01 08:45:00', '7890BBL', true, 10, 2),   -- 7 Carmen: Premium, al corriente
        ('89012345E', 600888999, '2026-04-18 17:30:00', '8901CDF', true, 11, 1),   -- 8 Álvaro: Básico, al corriente
        ('90123456A', 600999000, '2026-10-20 14:00:00', '9012GHJ', true, 12, 2),   -- 9 Inés: Premium, alta en octubre (cuotas de octubre y noviembre)
-       ('01234567L', 600000111, '2026-01-20 19:10:00', '0123KLM', true, 13, 1);  -- 10 Iván: baja voluntaria a finales de octubre
+       ('01234567L', 600000111, '2026-01-20 19:10:00', '0123KLM', true, 13, 1),
+       ('11223344B', 612345678, '2026-12-08 14:18:17.000', null, true, 15, 1),
+       ('28464435A', 654524698, '2026-12-08 14:19:28.000', '6872LPL', true, 16, 2);  -- 10 Iván: baja voluntaria a finales de octubre
 
 -- 3. Actividad (Depende de Monitor). Todas son futuras respecto a "hoy" (2026-11-25)
--- Semana siguiente: martes 1 a sábado 5 de diciembre de 2026
+-- Diciembre de 2026: al menos dos actividades cada día del mes.
 INSERT INTO "actividad" ("nombre", "fecha_hora", "duracion", "sala", "plazas", "id_monitor")
 VALUES ('Spinning Intensivo', '2026-12-01 10:00:00', '2026-12-01 00:45:00', 1, 20, 1),     -- 1
        ('Yoga Flow', '2026-12-01 18:30:00', '2026-12-01 01:00:00', 3, 15, 2),             -- 2
@@ -206,6 +212,64 @@ VALUES ('Spinning Intensivo', '2026-12-01 10:00:00', '2026-12-01 00:45:00', 1, 2
        ('Boxeo Funcional', '2026-12-04 20:00:00', '2026-12-04 01:15:00', 4, 16, 8),       -- 8
        ('GAP (Glúteos/Abs/Pierna)', '2026-12-04 18:30:00', '2026-12-04 00:45:00', 2, 20, 9), -- 9
        ('Cycling Mañana', '2026-12-05 08:30:00', '2026-12-05 00:45:00', 1, 20, 10);       -- 10
+
+-- Actividades adicionales para completar al menos dos cada día de diciembre.
+INSERT INTO "actividad" ("nombre", "fecha_hora", "duracion", "sala", "plazas", "id_monitor")
+VALUES
+       ('Yoga Flow', '2026-12-05 10:00:00', '2026-12-05 01:00:00', 3, 15, 2),
+       ('Body Pump', '2026-12-05 18:30:00', '2026-12-05 00:50:00', 2, 25, 3),
+       ('Spinning Intensivo', '2026-12-06 10:00:00', '2026-12-06 00:45:00', 1, 20, 1),
+       ('Yoga Flow', '2026-12-06 18:30:00', '2026-12-06 01:00:00', 3, 15, 2),
+       ('Pilates Avanzado', '2026-12-07 10:00:00', '2026-12-07 00:55:00', 3, 12, 4),
+       ('Body Pump', '2026-12-07 18:30:00', '2026-12-07 00:50:00', 2, 25, 3),
+       ('Crossfit Express', '2026-12-08 10:00:00', '2026-12-08 01:00:00', 4, 15, 5),
+       ('Zumba Dance', '2026-12-08 18:30:00', '2026-12-08 00:50:00', 1, 30, 6),
+       ('Aquagym', '2026-12-09 10:00:00', '2026-12-09 00:45:00', 5, 18, 7),
+       ('Boxeo Funcional', '2026-12-09 18:30:00', '2026-12-09 01:15:00', 4, 16, 8),
+       ('GAP (Glúteos/Abs/Pierna)', '2026-12-10 10:00:00', '2026-12-10 00:45:00', 2, 20, 9),
+       ('Cycling Mañana', '2026-12-10 18:30:00', '2026-12-10 00:45:00', 1, 20, 10),
+       ('Yoga Flow', '2026-12-11 10:00:00', '2026-12-11 01:00:00', 3, 15, 2),
+       ('Body Pump', '2026-12-11 18:30:00', '2026-12-11 00:50:00', 2, 25, 3),
+       ('Spinning Intensivo', '2026-12-12 10:00:00', '2026-12-12 00:45:00', 1, 20, 1),
+       ('Pilates Avanzado', '2026-12-12 18:30:00', '2026-12-12 00:55:00', 3, 12, 4),
+       ('Crossfit Express', '2026-12-13 10:00:00', '2026-12-13 01:00:00', 4, 15, 5),
+       ('Zumba Dance', '2026-12-13 18:30:00', '2026-12-13 00:50:00', 1, 30, 6),
+       ('Aquagym', '2026-12-14 10:00:00', '2026-12-14 00:45:00', 5, 18, 7),
+       ('Yoga Flow', '2026-12-14 18:30:00', '2026-12-14 01:00:00', 3, 15, 2),
+       ('Boxeo Funcional', '2026-12-15 10:00:00', '2026-12-15 01:15:00', 4, 16, 8),
+       ('GAP (Glúteos/Abs/Pierna)', '2026-12-15 18:30:00', '2026-12-15 00:45:00', 2, 20, 9),
+       ('Cycling Mañana', '2026-12-16 10:00:00', '2026-12-16 00:45:00', 1, 20, 10),
+       ('Body Pump', '2026-12-16 18:30:00', '2026-12-16 00:50:00', 2, 25, 3),
+       ('Spinning Intensivo', '2026-12-17 10:00:00', '2026-12-17 00:45:00', 1, 20, 1),
+       ('Pilates Avanzado', '2026-12-17 18:30:00', '2026-12-17 00:55:00', 3, 12, 4),
+       ('Crossfit Express', '2026-12-18 10:00:00', '2026-12-18 01:00:00', 4, 15, 5),
+       ('Yoga Flow', '2026-12-18 18:30:00', '2026-12-18 01:00:00', 3, 15, 2),
+       ('Aquagym', '2026-12-19 10:00:00', '2026-12-19 00:45:00', 5, 18, 7),
+       ('Zumba Dance', '2026-12-19 18:30:00', '2026-12-19 00:50:00', 1, 30, 6),
+       ('Boxeo Funcional', '2026-12-20 10:00:00', '2026-12-20 01:15:00', 4, 16, 8),
+       ('Body Pump', '2026-12-20 18:30:00', '2026-12-20 00:50:00', 2, 25, 3),
+       ('GAP (Glúteos/Abs/Pierna)', '2026-12-21 10:00:00', '2026-12-21 00:45:00', 2, 20, 9),
+       ('Cycling Mañana', '2026-12-21 18:30:00', '2026-12-21 00:45:00', 1, 20, 10),
+       ('Spinning Intensivo', '2026-12-22 10:00:00', '2026-12-22 00:45:00', 1, 20, 1),
+       ('Yoga Flow', '2026-12-22 18:30:00', '2026-12-22 01:00:00', 3, 15, 2),
+       ('Pilates Avanzado', '2026-12-23 10:00:00', '2026-12-23 00:55:00', 3, 12, 4),
+       ('Zumba Dance', '2026-12-23 18:30:00', '2026-12-23 00:50:00', 1, 30, 6),
+       ('Crossfit Express', '2026-12-24 10:00:00', '2026-12-24 01:00:00', 4, 15, 5),
+       ('Body Pump', '2026-12-24 18:30:00', '2026-12-24 00:50:00', 2, 25, 3),
+       ('Aquagym', '2026-12-25 10:00:00', '2026-12-25 00:45:00', 5, 18, 7),
+       ('Yoga Flow', '2026-12-25 18:30:00', '2026-12-25 01:00:00', 3, 15, 2),
+       ('Boxeo Funcional', '2026-12-26 10:00:00', '2026-12-26 01:15:00', 4, 16, 8),
+       ('GAP (Glúteos/Abs/Pierna)', '2026-12-26 18:30:00', '2026-12-26 00:45:00', 2, 20, 9),
+       ('Cycling Mañana', '2026-12-27 10:00:00', '2026-12-27 00:45:00', 1, 20, 10),
+       ('Pilates Avanzado', '2026-12-27 18:30:00', '2026-12-27 00:55:00', 3, 12, 4),
+       ('Spinning Intensivo', '2026-12-28 10:00:00', '2026-12-28 00:45:00', 1, 20, 1),
+       ('Zumba Dance', '2026-12-28 18:30:00', '2026-12-28 00:50:00', 1, 30, 6),
+       ('Crossfit Express', '2026-12-29 10:00:00', '2026-12-29 01:00:00', 4, 15, 5),
+       ('Yoga Flow', '2026-12-29 18:30:00', '2026-12-29 01:00:00', 3, 15, 2),
+       ('Aquagym', '2026-12-30 10:00:00', '2026-12-30 00:45:00', 5, 18, 7),
+       ('Body Pump', '2026-12-30 18:30:00', '2026-12-30 00:50:00', 2, 25, 3),
+       ('Boxeo Funcional', '2026-12-31 10:00:00', '2026-12-31 01:15:00', 4, 16, 8),
+       ('Cycling Mañana', '2026-12-31 18:30:00', '2026-12-31 00:45:00', 1, 20, 10);
 
 -- 4. Cuota (Depende de Plan y Socio)
 -- Una cuota por socio y mes, generada el día 1 con el precio del plan vigente. estado: true = pagada.

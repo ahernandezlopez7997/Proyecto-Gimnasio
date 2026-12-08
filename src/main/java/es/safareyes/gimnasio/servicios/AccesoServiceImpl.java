@@ -47,7 +47,7 @@ public class AccesoServiceImpl implements IAccesoService {
     @Transactional
     public AccesoResponseDTO registrarEntrada(AccesoRequestDTO dto) {
 //        Buscamos el socio
-        List<Socio> socios = socioRepository.findByDni(dto.dni());
+        List<Socio> socios = socioRepository.findByDniIgnoreCase(dto.dni().trim());
 
 //        Si no existe el socio, lanzamos una excepcion
         if (socios.isEmpty()) {
@@ -99,7 +99,7 @@ public class AccesoServiceImpl implements IAccesoService {
     @Override
     @Transactional
     public AccesoSalidaDTO registrarSalida(AccesoRequestDTO dto) {
-        List<Socio> socios = socioRepository.findByDni(dto.dni());
+        List<Socio> socios = socioRepository.findByDniIgnoreCase(dto.dni().trim());
 
         if (socios.isEmpty()) {
             throw new ElementoNoEncontrado("No se ha encontrado ningún socio con el DNI " + dto.dni());

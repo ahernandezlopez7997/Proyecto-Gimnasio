@@ -57,7 +57,7 @@ public class TestRepositorios {
     @Test
     void EncontrarSocioPorDni() {
 
-        List<Socio> socios = socioRepository.findByDni("23456789B");
+        List<Socio> socios = socioRepository.findByDniIgnoreCase("23456789B");
     }
 
     @Test

@@ -24,7 +24,7 @@ public interface ISocioRepository extends JpaRepository<Socio, Integer> {
 
     //    Consulta para buscar socios por DNI
 //    Preguntarle a Luis si hace falta sacar un resultado único como Lista o usar Optional
-    List<Socio> findByDni(String dni);
+    List<Socio> findByDniIgnoreCase(String dni);
 
     List<Socio> findAll();
 
@@ -38,7 +38,7 @@ public interface ISocioRepository extends JpaRepository<Socio, Integer> {
                     FROM Socio s
                     LEFT JOIN s.usuario u
                     LEFT JOIN s.plan p
-                    WHERE (CAST(:dni AS String) IS NULL OR s.dni = :dni)
+                    WHERE (CAST(:dni AS String) IS NULL OR UPPER(s.dni) = UPPER(CAST(:dni AS String)))
                       AND (CAST(:matricula AS String) IS NULL OR s.matricula = :matricula)
                       AND (CAST(:estado AS Boolean) IS NULL OR s.estado = :estado)
                       AND (CAST(:idPlan AS Integer) IS NULL OR p.id = :idPlan)
@@ -52,7 +52,7 @@ public interface ISocioRepository extends JpaRepository<Socio, Integer> {
                     FROM Socio s
                     LEFT JOIN s.usuario u
                     LEFT JOIN s.plan p
-                    WHERE (CAST(:dni AS String) IS NULL OR s.dni = :dni)
+                    WHERE (CAST(:dni AS String) IS NULL OR UPPER(s.dni) = UPPER(CAST(:dni AS String)))
                       AND (CAST(:matricula AS String) IS NULL OR s.matricula = :matricula)
                       AND (CAST(:estado AS Boolean) IS NULL OR s.estado = :estado)
                       AND (CAST(:idPlan AS Integer) IS NULL OR p.id = :idPlan)

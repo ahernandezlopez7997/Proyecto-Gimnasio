@@ -196,7 +196,7 @@ VALUES ('12345678Z', 600111222, '2026-01-10 09:00:00', '1234BCD', true, 4, 2),  
        ('89012345E', 600888999, '2026-04-18 17:30:00', '8901CDF', true, 11, 1),   -- 8 Álvaro: Básico, al corriente
        ('90123456A', 600999000, '2026-10-20 14:00:00', '9012GHJ', true, 12, 2),   -- 9 Inés: Premium, alta en octubre (cuotas de octubre y noviembre)
        ('01234567L', 600000111, '2026-01-20 19:10:00', '0123KLM', true, 13, 1),
-       ('11223344B', 612345678, '2026-12-08 14:18:17.000', null, true, 15, 1),
+       ('11223344B', 612345678, '2026-12-08 14:18:17.000', null, true, 15, 2),
        ('28464435A', 654524698, '2026-12-08 14:19:28.000', '6872LPL', true, 16, 2);  -- 10 Iván: baja voluntaria a finales de octubre
 
 -- 3. Actividad (Depende de Monitor). Todas son futuras respecto a "hoy" (2026-11-25)

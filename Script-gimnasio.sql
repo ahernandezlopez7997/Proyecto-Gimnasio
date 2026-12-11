@@ -163,7 +163,8 @@ VALUES ('Carlos', 'Ruiz Aguilar', 'CarlosRuiz', 'carlos.ruiz@fitzone.com', 'pass
        ('Alberto', 'Hernández López', 'AlbertoHL', 'alberto.admin@fitzone.es', '{bcrypt}$2a$10$zPKm2/EGyvU/bx7Rux4uleMgqPDNP2pyWcD/Fg6owrkqFVK72RmOa', 'ADMIN'),
        ('Socio', 'vip', 'sociovip', 'socio.vip@fitzone.es', '{bcrypt}$2a$10$C4YnIf5HDUE6a8HEuIAL6OJfb1/G1kYKfDk7f6EF2tNxUfxnxnQAy', 'SOCIO'),
        ('Socio', 'De Prueba', 'testname', 'socio.prueba@example.com', '{bcrypt}$2a$10$HplwidFO7jwMjtqU34Yon.9Hcuu8lPXUZH5kHhDzDHbratuGjDnJ2', 'SOCIO'),
-       ('Ana', 'García López', 'recepcionv1', 'recepcionv1@fitzone.es', '{bcrypt}$2a$10$epHrCWII7kL50wdmhHqqB.doxEz0Gpmg2ksPc7mPczVTCY/ULnul2', 'RECEPCION');
+       ('Ana', 'García López', 'recepcionv1', 'recepcionv1@fitzone.es', '{bcrypt}$2a$10$epHrCWII7kL50wdmhHqqB.doxEz0Gpmg2ksPc7mPczVTCY/ULnul2', 'RECEPCION'),
+       ('Admin', 'Prueba','testAdmin','test.admin@fitzone.es','{bcrypt}$2a$10$koim8IRNi9qbCos7Mmg2ye.s0ObpLWlBfo5iGP58VX35/bXBsEaju','ADMIN');
 
 -- Solo hay dos planes: Basico (sala de musculacion) y Premium (musculacion + clases dirigidas)
 INSERT INTO "plan" ("tipo", "precio_mensual", "nombre")

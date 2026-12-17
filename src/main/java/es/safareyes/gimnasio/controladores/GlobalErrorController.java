@@ -1,5 +1,6 @@
 package es.safareyes.gimnasio.controladores;
 
+import es.safareyes.gimnasio.excepciones.DniNoValidoException;
 import es.safareyes.gimnasio.excepciones.ElementoDuplicado;
 import es.safareyes.gimnasio.excepciones.ElementoNoEncontrado;
 import es.safareyes.gimnasio.excepciones.RNException;
@@ -60,6 +61,12 @@ public class GlobalErrorController {
                 "Datos no válidos", "Revisa los campos indicados");
         problema.setProperty("errores", errores);
         return problema;
+    }
+
+//    Metodo para manejar DNI no validos en servicios de integracion
+    @ExceptionHandler(DniNoValidoException.class)
+    public ProblemDetail dniNoValido(DniNoValidoException e) {
+        return construir(HttpStatus.BAD_REQUEST, "DNI no válido", e.getMessage());
     }
 
     //    Metodo generico de errores

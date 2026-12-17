@@ -97,4 +97,17 @@ public interface ICuotaRepository extends JpaRepository<Cuota, Integer> {
             @Param("fin")LocalDateTime fin
     );
 
+//    Cuotas pendientes de meses ya vencidos (integración: estado del socio)
+    @Query("""
+        SELECT COUNT(c)
+        FROM Cuota c
+        WHERE c.socio.id = :socioId
+          AND c.estado = false
+          AND c.fecha < :inicioMesActual
+    """)
+    long contarCuotasPendientesVencidas(
+            @Param("socioId") Integer socioId,
+            @Param("inicioMesActual") LocalDateTime inicioMesActual
+    );
+
 }

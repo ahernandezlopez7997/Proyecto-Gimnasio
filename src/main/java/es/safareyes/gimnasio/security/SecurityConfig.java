@@ -1,6 +1,7 @@
 package es.safareyes.gimnasio.security;
 
 import es.safareyes.gimnasio.servicios.UsuarioService;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.context.annotation.Bean;
@@ -17,6 +18,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 
 @Configuration
 @EnableWebSecurity
@@ -37,6 +39,7 @@ public class SecurityConfig {
     }
 
     @Bean
+    @Order(3)
     SecurityFilterChain cadenaApi(HttpSecurity http,
                                   JWTService jwtService,
                                   UsuarioService usuarioService) throws Exception {
@@ -72,6 +75,27 @@ public class SecurityConfig {
                 .addFilterBefore(new JWTFilter(jwtService, usuarioService),
                         UsernamePasswordAuthenticationFilter.class)
                 .build();
+    }
+
+    @Bean
+    @Order(2)
+    SecurityFilterChain cadenaIntegracion(HttpSecurity http,
+                                          ApiKeyFilter apiKeyFilter) throws Exception {
+        return http
+                .securityMatcher("/api/v1/integracion/**")
+                .csrf(csrf -> csrf.disable())
+                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth.anyRequest().hasRole("INTEGRACION"))
+                .addFilterBefore(apiKeyFilter, UsernamePasswordAuthenticationFilter.class)
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+                .build();
+    }
+    @Bean
+    FilterRegistrationBean<ApiKeyFilter> registroApiKeyFilter(ApiKeyFilter filtro) {
+        FilterRegistrationBean<ApiKeyFilter> registro = new FilterRegistrationBean<>(filtro);
+        registro.setEnabled(false);
+        return registro;
     }
 
 }

@@ -9,11 +9,16 @@ public class DniValidador implements ConstraintValidator<DniValido, String> {
     @Override
     public boolean isValid(String dni, jakarta.validation.ConstraintValidatorContext context) {
 //        Si el DNI es nulo o está vacío, se considera válido
+//        (la obligatoriedad la comprueba @NotNull u otra restricción)
         if (dni == null || dni.isBlank()) {
             return true;
         }
-//        Si el DNI no tiene el formato correcto, se considera inválido
-        if (!dni.matches("\\d{8}[A-Za-z]")) {
+        return esValido(dni);
+    }
+
+//    Validación estricta, reutilizable desde servicios (null/vacío NO es válido)
+    public static boolean esValido(String dni) {
+        if (dni == null || !dni.matches("\\d{8}[A-Za-z]")) {
             return false;
         }
 //        Traemos el número del DNI y la letra estimada

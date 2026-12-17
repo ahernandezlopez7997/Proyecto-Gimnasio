@@ -15,7 +15,9 @@ public interface AccesoMapper {
     Acceso toEntity(AccesoResponseDTO dto);
 
 //    Copia el id de la relacion al campo idSocio
+//    El bloque de integracion se rellena en el servicio, no sale de la entidad
     @Mapping(source = "socio.id", target = "idSocio")
+    @Mapping(target = "integracion", ignore = true)
     AccesoResponseDTO toDTO(Acceso entity);
 
     @Mapping(source = "socio.id", target = "idSocio")

@@ -5,6 +5,7 @@ import es.safareyes.gimnasio.dtos.AccesoRequestDTO;
 import es.safareyes.gimnasio.dtos.AccesoResponseDTO;
 import es.safareyes.gimnasio.dtos.AccesoSalidaDTO;
 import es.safareyes.gimnasio.dtos.AforoActualDTO;
+import es.safareyes.gimnasio.dtosIntegracion.ResultadoIntegracion;
 import es.safareyes.gimnasio.excepciones.ElementoNoEncontrado;
 import es.safareyes.gimnasio.excepciones.RNException;
 import es.safareyes.gimnasio.modelos.Acceso;
@@ -31,6 +32,7 @@ public class AccesoServiceImpl implements IAccesoService {
     private ICuotaRepository cuotaRepository;
     private ISocioRepository socioRepository;
     private AccesoMapper mapper;
+    private final BonificacionParkingService bonificacionParkingService;
 
     //    Consultamos el aforo a lo largo del dia
     @Override
@@ -92,7 +94,24 @@ public class AccesoServiceImpl implements IAccesoService {
 
         Acceso accesoGuardado = accesoRepository.save(acceso);
 
-        return mapper.toDTO(accesoGuardado);
+//        Solo se pide bonificación si el acceso ha salido PERMITIDO.
+//        El acceso ya está guardado y no se guarda dos veces: aunque ParkControl
+//        falle, la entrada queda registrada igualmente.
+        ResultadoIntegracion integracion = ResultadoIntegracion.noAplica(
+                BonificacionParkingService.SERVICIO, "El acceso no fue permitido");
+        if (accesoGuardado.getPermiso() == Permiso.PERMITIDO) {
+            integracion = bonificacionParkingService.bonificar(
+                    socio, accesoGuardado.getId().longValue());
+        }
+
+        AccesoResponseDTO respuesta = mapper.toDTO(accesoGuardado);
+        return new AccesoResponseDTO(
+                respuesta.id(),
+                respuesta.fechaAcceso(),
+                respuesta.permiso(),
+                respuesta.idSocio(),
+                integracion
+        );
     }
 
 //    Metodo para controlar las salidas del gimnasio
